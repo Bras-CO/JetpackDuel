@@ -96,15 +96,22 @@ public class Game {
         updateProjectiles();
         updatePowerUps();
 
+
         if (opponent.isDead()) {
             gameOver("Player");
         }
+    }
+
+    private void updatePowerUps() {
+        
     }
 
     public void gameOver(String winner) {
         state = GameState.GAME_OVER;
         System.out.println("Game over! Winner: " +  winner);
     }
+
+
 
     private void updateProjectiles() {
         Iterator<Projectile> iterator = projectiles.iterator();
