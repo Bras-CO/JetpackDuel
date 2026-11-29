@@ -17,23 +17,36 @@ public abstract class Character implements Collidable {
     protected static final int MAX_HP = 100;
     protected int speed;
     private Picture sprite;
+    private int spriteX;
+    private int spriteY;
     private LinkedList<StatusEffect> effects = new LinkedList<>();
 
-    public Character(int x, int y, int width, int height, int speed) {
+    public Character(int x, int y, int width, int height, int speed, String imagePath) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.speed = speed;
         this.hp = MAX_HP;
+
+        sprite = new Picture(x, y, imagePath);
+        sprite.draw();
+        spriteX = sprite.getX();
+        spriteY = sprite.getY();
     }
 
-    public void takeDamage(int amount) {}
+    public void takeDamage(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Damage amount cannot be negative");
+        }
+
+        hp = Math.max(0, hp - amount);
+    }
 
     public void heal(int amount) {}
 
     public boolean isDead() {
-        return false;
+        return hp <= 0;
     }
 
     public void applyEffect(StatusEffect effect) {}
@@ -41,6 +54,12 @@ public abstract class Character implements Collidable {
     public void updateEffects() {}
 
     public void clearNegativeEffects() {}
+
+    public void updateSpritePosition() {
+        sprite.translate(x - spriteX, y - spriteY);
+        spriteX = x;
+        spriteY = y;
+    }
 
     public boolean hasEffect(EffectType type) {
         return false;

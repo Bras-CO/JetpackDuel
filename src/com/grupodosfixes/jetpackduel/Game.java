@@ -2,9 +2,17 @@ package com.grupodosfixes.jetpackduel;
 
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
+import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
+import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
+import com.grupodosfixes.jetpackduel.objects.Projectile;
 import com.grupodosfixes.jetpackduel.types.GameState;
+import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class Game {
     private Arena arena;
@@ -18,12 +26,26 @@ public class Game {
     private static final int PLAYER_HEIGHT = 100;
     private static final int PLAYER_SPEED = 0;
 
+    private static final int OPPONENT_WIDTH = 109;
+    private static final int OPPONENT_HEIGHT = 100;
+    private static final int OPPONENT_SPEED = 5;
+
+    private final List<Projectile> projectiles = new ArrayList<>();
+    private int ticksUntilProjectile;
+    private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
+    private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
+
     public void init() {
         this.arena = new Arena();
-        this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED);
+        this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
+        int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
+        int opponentY = arena.getHeight() - OPPONENT_HEIGHT - 100;
+        int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, 535);
+        this.opponent = new Opponent(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
         this.keyboard = new GameKeyboard();
         keyboard.init();
         state = GameState.PLAYING;
+        ticksUntilProjectile = 0;
     }
 
     public void setState(GameState state) {
@@ -45,10 +67,52 @@ public class Game {
         ticks++;
         player.setGoingUp(keyboard.isSpaceHeld());
         player.update();
+        //player.updateEffects();
+        opponent.update();
+        updateProjectiles();
     }
 
     public void gameOver(String winner) {
         state = GameState.GAME_OVER;
         System.out.println("Game over! Winner: " +  winner);
+    }
+
+    private void updateProjectiles() {
+        Iterator<Projectile> iterator = projectiles.iterator();
+        while (iterator.hasNext()) {
+            Projectile projectile = iterator.next();
+            projectile.update();
+
+            if (CollisionDetector.collides(projectile, player)) {
+                ProjectileType type = projectile.getType();
+
+                player.takeDamage(type.getDamage());
+                //player.applyEffect(new StatusEffect(type.getEffect()), type.getEffectSeconds());
+
+                projectile.remove();
+                iterator.remove();
+
+                if (player.isDead()) {
+                    gameOver("Opponent");
+                    return;
+                }
+            } else if (projectile.isOffScreen()) {
+                projectile.remove();
+                iterator.remove();
+            }
+        }
+
+        if (--ticksUntilProjectile <= 0) {
+            int projectileCenterX = opponent.getX();
+            int projectileCenterY = opponent.getY() + opponent.getHeight() / 2;
+            ProjectileType projectileType = ProjectileType.randomProjectile();
+
+            projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType));
+            ticksUntilProjectile = randomProjectileDelay();
+        }
+    }
+
+    private int randomProjectileDelay() {
+        return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
     }
 }

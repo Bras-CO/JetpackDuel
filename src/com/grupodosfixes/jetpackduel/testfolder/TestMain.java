@@ -27,7 +27,7 @@ public class TestMain {
         Canvas.setMaxX(1280);
         Canvas.setMaxY(720);
 
-        Player player = new Player(100, 200, 40, 40, 5);
+        Player player = new Player(100, 200, 40, 40, 5, 720);
 
         Rectangle rectangle = new Rectangle(player.getX(), player.getY(),
                 player.getWidth(), player.getHeight());
