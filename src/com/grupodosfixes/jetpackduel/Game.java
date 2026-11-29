@@ -29,8 +29,8 @@ public class Game {
     private GameKeyboard keyboard;
     private int ticks;
     private static final int PLAYER_X = 100;
-    private static final int PLAYER_WIDTH = 90;
-    private static final int PLAYER_HEIGHT = 80;
+    private static final int PLAYER_WIDTH = 109;
+    private static final int PLAYER_HEIGHT = 100;
     private static final int PLAYER_SPEED = 0;
 
     private static final int OPPONENT_WIDTH = 109;
