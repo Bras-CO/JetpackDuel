@@ -87,6 +87,15 @@ public class SoundManager {
         music.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
+    public void playMusicOnce(String fileName) {
+        stopMusic();
+        music = loadClip("/sounds/music/" + fileName + ".wav");
+        music.start();
+        if (music == null) {
+            return;
+        }
+    }
+
     public void stopMusic() {
         if (music != null) {
             music.stop();

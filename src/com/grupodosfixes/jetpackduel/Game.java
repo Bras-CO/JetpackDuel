@@ -4,6 +4,7 @@ import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.codeforall.online.simplegraphics.graphics.Canvas;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
+import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.Bullet;
@@ -16,6 +17,7 @@ import com.grupodosfixes.jetpackduel.types.PowerType;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
+import com.grupodosfixes.jetpackduel.ui.SoundManager;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -33,6 +35,7 @@ public class Game {
     private Picture menuScreen;
     private Picture victoryScreen;
     private Picture gameoverScreen;
+    private SoundManager sound;
 
 
     private static final int PLAYER_X = 100;
@@ -51,7 +54,7 @@ public class Game {
 
     private BulletManager bullets;
     private GameMouse mouse;
-    private static final int BULLET_DAMAGE = 10;
+    private static final int BULLET_DAMAGE = 2;
     private static final int POWER_UP_SPAWN_TICKS = 300;
     private static final int POWER_UP_LIFETIME = 300;
     private static final int POWER_UP_SPAWN_MARGIN = 100;
@@ -59,6 +62,7 @@ public class Game {
     private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
+        sound = new SoundManager();
         Canvas.setMaxY(720);
         Canvas.setMaxX(1280);
         this.arena = new Arena();
@@ -75,10 +79,13 @@ public class Game {
         mouse.setPlayer(player);
         mouse.setBullets(bullets);
         mouse.init();
+        mouse.setSound(sound);
         ticksUntilProjectile = 0;
         menuScreen = new Picture(0,0,"resources/images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
+
+
     }
 
     public void setState(GameState state) {
@@ -88,6 +95,7 @@ public class Game {
     public void start() {
         while (state == GameState.MENU) {
             if (keyboard.isSpaceHeld()) {
+                sound.playEffect("menu_click_sound");
                 menuScreen.delete();
                 state = GameState.PLAYING;
 
@@ -112,6 +120,13 @@ public class Game {
         ticks++;
         arena.update();
         player.setGoingUp(keyboard.isSpaceHeld());
+
+        if (keyboard.isSpaceHeld()) {
+            sound.loopEffect("jetpack");
+        }
+        else {
+            sound.stopEffect("jetpack");
+        }
         player.updateEffects();
         opponent.updateEffects();
         hud.updatePlayerHP(player.getHp());
@@ -137,9 +152,11 @@ public class Game {
         }
         state = GameState.GAME_OVER;
         if (winner.equals("Player")) {
+            sound.playMusicOnce("victory");
             victoryScreen = new Picture(0,0,"resources/images/backgrounds/victory_screen.png");
             victoryScreen.draw();
         } else if (winner.equals("Opponent")) {
+            sound.playMusicOnce("game_over_sad_face");
             gameoverScreen = new Picture(0,0,"resources/images/backgrounds/game_over.png");
             gameoverScreen.draw();
         }
@@ -154,6 +171,8 @@ public class Game {
 
             if (CollisionDetector.collides(projectile, player)) {
                 ProjectileType type = projectile.getType();
+                sound.playEffect(type.getHitSound());
+                sound.playEffect("player_hit");
 
                 player.takeDamage(type.getDamage());
                 player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
@@ -173,6 +192,7 @@ public class Game {
         }
 
         if (--ticksUntilProjectile <= 0) {
+            sound.playEffect("obstacle_throwing");
             int projectileCenterX = opponent.getX();
             int projectileCenterY = opponent.getY() + opponent.getHeight() / 2;
             ProjectileType projectileType = ProjectileType.randomProjectile();
@@ -191,6 +211,7 @@ public class Game {
 
         for (Bullet bullet : bullets.getBullets()) {
             if (CollisionDetector.collides(bullet, opponent)) {
+                sound.playEffect("enemy_hit");
                 opponent.takeDamage(BULLET_DAMAGE);
                 hud.updateOpponentHP(opponent.getHp());
                 bullets.removeBullet(bullet);
@@ -211,6 +232,7 @@ public class Game {
             powerUp.move();
 
             if (CollisionDetector.collides(powerUp, player)) {
+                sound.playEffect(powerUp.getType().getSound());
                 powerUp.apply(player, opponent);
                 hud.updatePlayerHP(player.getHp());
                 hud.updateOpponentHP(opponent.getHp());
