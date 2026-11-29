@@ -7,6 +7,5 @@ public class CollisionDetector {
                a.getY() + a.getHeight() >= b.getY() &&
                b.getX() + b.getWidth() >= a.getX() &&
                b.getY() + b.getHeight() >= a.getY();
-
     }
 }

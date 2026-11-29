@@ -3,13 +3,13 @@ package com.grupodosfixes.jetpackduel.ui;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.objects.Collidable;
 
-
 public class Arena {
 
     private final Picture background;
+    private final String BACKGROUND_PATH = "JetpackDuel/resources/images/backgrounds/placeholder_background.png";
 
     public Arena() {
-        background = new Picture(0, 0, "images/backgrounds/placeholder_background.png");
+        background = new Picture(0, 0, BACKGROUND_PATH);
         background.draw();
     }
 

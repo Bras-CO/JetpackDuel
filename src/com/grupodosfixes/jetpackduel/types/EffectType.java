@@ -3,10 +3,10 @@ package com.grupodosfixes.jetpackduel.types;
 public enum EffectType {
 
     ON_FIRE(true),
-    SHOCKED(true),
-    SHIELDED(false),
     IMMOBILIZED(true),
+    SHOCKED(true),
     SLOWED(true),
+    SHIELDED(false),
     EMPOWERED(false);
 
     private final boolean negative;
