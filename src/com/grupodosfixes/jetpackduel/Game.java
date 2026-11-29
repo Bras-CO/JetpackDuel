@@ -8,8 +8,10 @@ import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.Bullet;
 import com.grupodosfixes.jetpackduel.objects.BulletManager;
 import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
+import com.grupodosfixes.jetpackduel.objects.PowerUp;
 import com.grupodosfixes.jetpackduel.objects.Projectile;
 import com.grupodosfixes.jetpackduel.types.GameState;
+import com.grupodosfixes.jetpackduel.types.PowerType;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
@@ -44,6 +46,11 @@ public class Game {
     private BulletManager bullets;
     private GameMouse mouse;
     private static final int BULLET_DAMAGE = 10;
+    private static final int POWER_UP_SPAWN_TICKS = 300;
+    private static final int POWER_UP_LIFETIME = 300;
+    private static final int POWER_UP_SPAWN_MARGIN = 100;
+    private static final int POWER_UP_MAX_Y = 575;
+    private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
         this.arena = new Arena();
@@ -87,6 +94,11 @@ public class Game {
         updateBullets();
         opponent.update();
         updateProjectiles();
+        updatePowerUps();
+
+        if (opponent.isDead()) {
+            gameOver("Player");
+        }
     }
 
     public void gameOver(String winner) {
