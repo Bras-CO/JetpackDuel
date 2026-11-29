@@ -49,7 +49,7 @@ public class Arena {
     }
 
     public int getWidth() {
-        return width;
+        return background1.getWidth();
     }
 
     public boolean isOutOfBounds(Collidable collidable) {
