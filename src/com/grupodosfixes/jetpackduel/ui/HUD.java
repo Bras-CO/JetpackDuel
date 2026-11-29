@@ -36,24 +36,24 @@ public class HUD {
     private Rectangle opponentHpBarFill;
 
     public HUD() {
-        portrait = new Picture(PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "images/hud/player_portrait.png");
+        portrait = new Picture(PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "resources/images/hud/player_portrait.png");
         portrait.draw();
 
         hpBarFill = new Rectangle(HP_BAR_X + FILL_OFFSET_X, HP_BAR_Y + FILL_OFFSET_Y, FILL_SIZE_WIDTH, FILL_SIZE_HEIGHT);
         hpBarFill.setColor(Color.GREEN);
         hpBarFill.fill();
 
-        hpBar = new Picture(HP_BAR_X, HP_BAR_Y, "images/hud/hp_bar.png");
+        hpBar = new Picture(HP_BAR_X, HP_BAR_Y, "resources/images/hud/hp_bar.png");
         hpBar.draw();
 
-        opponentPortrait = new Picture(OPPONENT_PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "images/hud/opponent_portrait.png");
+        opponentPortrait = new Picture(OPPONENT_PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "/resources/images/hud/opponent_portrait.png");
         opponentPortrait.draw();
 
         opponentHpBarFill = new Rectangle(OPPONENT_HP_BAR_X + FILL_OFFSET_X, HP_BAR_Y + FILL_OFFSET_Y, FILL_SIZE_WIDTH, FILL_SIZE_HEIGHT);
         opponentHpBarFill.setColor(Color.RED);
         opponentHpBarFill.fill();
 
-        opponentHpBar = new Picture(OPPONENT_HP_BAR_X, HP_BAR_Y, "images/hud/hp_bar.png");
+        opponentHpBar = new Picture(OPPONENT_HP_BAR_X, HP_BAR_Y, "/resources/images/hud/hp_bar.png");
         opponentHpBar.draw();
 
     }
