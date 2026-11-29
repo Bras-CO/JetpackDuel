@@ -1,8 +1,8 @@
 package com.grupodosfixes.jetpackduel;
 
+import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
-import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.Bullet;
@@ -28,6 +28,11 @@ public class Game {
     private Opponent opponent;
     private GameKeyboard keyboard;
     private int ticks;
+    private Picture menuScreen;
+    private Picture victoryScreen;
+    private Picture gameoverScreen;
+
+
     private static final int PLAYER_X = 100;
     private static final int PLAYER_WIDTH = 109;
     private static final int PLAYER_HEIGHT = 100;
@@ -67,8 +72,10 @@ public class Game {
         mouse.setPlayer(player);
         mouse.setBullets(bullets);
         mouse.init();
-        state = GameState.PLAYING;
         ticksUntilProjectile = 0;
+        menuScreen = new Picture(0,0,"resources/images/backgrounds/menu_screen.png");
+        menuScreen.draw();
+        state = GameState.MENU;
     }
 
     public void setState(GameState state) {
@@ -76,6 +83,18 @@ public class Game {
     }
 
     public void start() {
+        while (state == GameState.MENU) {
+            if (keyboard.isSpaceHeld()) {
+                menuScreen.delete();
+                state = GameState.PLAYING;
+
+            } try {
+                Thread.sleep(30);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
         while(state == GameState.PLAYING) {
             update();
             try {
@@ -102,7 +121,17 @@ public class Game {
     }
 
     public void gameOver(String winner) {
+        if (state == GameState.GAME_OVER) {
+            return;
+        }
         state = GameState.GAME_OVER;
+        if (winner.equals("Player")) {
+            victoryScreen = new Picture(0,0,"resources/images/backgrounds/victory_screen.png");
+            victoryScreen.draw();
+        } else if (winner.equals("Opponent")) {
+            gameoverScreen = new Picture(0,0,"resources/images/backgrounds/game_over.png");
+            gameoverScreen.draw();
+        }
         System.out.println("Game over! Winner: " +  winner);
     }
 
