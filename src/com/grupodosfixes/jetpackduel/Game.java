@@ -1,6 +1,7 @@
 package com.grupodosfixes.jetpackduel;
 
 import com.codeforall.online.simplegraphics.pictures.Picture;
+import com.codeforall.online.simplegraphics.graphics.Canvas;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
@@ -16,6 +17,7 @@ import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -34,8 +36,8 @@ public class Game {
 
 
     private static final int PLAYER_X = 100;
-    private static final int PLAYER_WIDTH = 109;
-    private static final int PLAYER_HEIGHT = 100;
+    private static final int PLAYER_WIDTH = 90;
+    private static final int PLAYER_HEIGHT = 80;
     private static final int PLAYER_SPEED = 0;
 
     private static final int OPPONENT_WIDTH = 109;
@@ -47,7 +49,6 @@ public class Game {
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
 
-    //BULLET FIELDS
     private BulletManager bullets;
     private GameMouse mouse;
     private static final int BULLET_DAMAGE = 10;
@@ -58,6 +59,8 @@ public class Game {
     private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
+        Canvas.setMaxY(720);
+        Canvas.setMaxX(1280);
         this.arena = new Arena();
         this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
         int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
@@ -107,11 +110,19 @@ public class Game {
 
     public void update() {
         ticks++;
+        arena.update();
         player.setGoingUp(keyboard.isSpaceHeld());
+        player.updateEffects();
+        opponent.updateEffects();
+        hud.updatePlayerHP(player.getHp());
+        hud.updateOpponentHP(opponent.getHp());
+        if (player.isDead()) {
+            gameOver("Opponent");
+            return;
+        }
         player.update();
-        //player.updateEffects();
-        updateBullets();
         opponent.update();
+        updateBullets();
         updateProjectiles();
         updatePowerUps();
 
@@ -145,7 +156,7 @@ public class Game {
                 ProjectileType type = projectile.getType();
 
                 player.takeDamage(type.getDamage());
-                //player.applyEffect(new StatusEffect(type.getEffect()), type.getEffectSeconds());
+                player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
                 hud.updatePlayerHP(player.getHp());
 
                 projectile.remove();
@@ -175,14 +186,13 @@ public class Game {
         return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
     }
 
-    //method for updating player's bullets
     private void updateBullets() {
         bullets.update();
 
         for (Bullet bullet : bullets.getBullets()) {
             if (CollisionDetector.collides(bullet, opponent)) {
                 opponent.takeDamage(BULLET_DAMAGE);
-                System.out.println("Opponent hp: " + opponent.getHp());
+                hud.updateOpponentHP(opponent.getHp());
                 bullets.removeBullet(bullet);
 
                 if (opponent.isDead()) {
@@ -202,6 +212,8 @@ public class Game {
 
             if (CollisionDetector.collides(powerUp, player)) {
                 powerUp.apply(player, opponent);
+                hud.updatePlayerHP(player.getHp());
+                hud.updateOpponentHP(opponent.getHp());
                 powerUp.delete();
                 iterator.remove();
 
@@ -224,4 +236,5 @@ public class Game {
 
         powerUps.add(new PowerUp(type, POWER_UP_LIFETIME, x, y));
     }
+
 }

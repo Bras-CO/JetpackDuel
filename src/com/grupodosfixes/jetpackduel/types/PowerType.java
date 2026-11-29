@@ -2,9 +2,9 @@ package com.grupodosfixes.jetpackduel.types;
 
 public enum PowerType {
 
-    FLAME(10, 0, 0, EffectType.ON_FIRE, 5),
-    ARMOR(0, 0, 10, EffectType.SHIELDED, 10),
-    LIGHTNING_STRIKE(10, 0, 0, EffectType.EMPOWERED, 5),
+    FLAME(20, 0, 0, EffectType.ON_FIRE, 5),
+    ARMOR(0, 0, 10, EffectType.SHIELDED, 5),
+    LIGHTNING_STRIKE(25, 0, 0, EffectType.EMPOWERED, 5),
     HEART(0, 20, 0, null, 0);
 
     private final int damage;

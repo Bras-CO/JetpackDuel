@@ -5,6 +5,7 @@ import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.objects.Collidable;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 
 public abstract class Character implements Collidable {
@@ -40,6 +41,10 @@ public abstract class Character implements Collidable {
             throw new IllegalArgumentException("Damage amount cannot be negative");
         }
 
+        if (hasEffect(EffectType.SHIELDED)) {
+            amount = (int) Math.round(amount * 0.25);
+        }
+
         hp = Math.max(0, hp - amount);
     }
 
@@ -55,11 +60,33 @@ public abstract class Character implements Collidable {
         return hp <= 0;
     }
 
-    public void applyEffect(StatusEffect effect) {}
+    public void applyEffect(StatusEffect effect) {
+        effects.removeIf(activeEffect ->
+                activeEffect.getEffect() == effect.getEffect());
+        effects.add(effect);
+    }
 
-    public void updateEffects() {}
+    public void updateEffects() {
+        Iterator<StatusEffect> iterator = effects.iterator();
 
-    public void clearNegativeEffects() {}
+        while (iterator.hasNext()) {
+            StatusEffect effect = iterator.next();
+            effect.update();
+
+            int fireDamage = effect.consumeFireDamage();
+            if (fireDamage > 0) {
+                takeDamage(fireDamage);
+            }
+
+            if (effect.isExpired()) {
+                iterator.remove();
+            }
+        }
+    }
+
+    public void clearNegativeEffects() {
+        effects.removeIf(effect -> effect.getEffect().isNegative());
+    }
 
     public void updateSpritePosition() {
         sprite.translate(x - spriteX, y - spriteY);
@@ -68,6 +95,11 @@ public abstract class Character implements Collidable {
     }
 
     public boolean hasEffect(EffectType type) {
+        for  (StatusEffect effect : effects) {
+            if (effect.getEffect() == type) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -76,7 +108,6 @@ public abstract class Character implements Collidable {
     public int getHp() {
         return hp;
     }
-
 
     public int getSpeed() {
         return speed;
