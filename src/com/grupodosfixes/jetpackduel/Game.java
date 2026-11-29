@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel;
 
+import com.codeforall.online.simplegraphics.graphics.Canvas;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
@@ -16,6 +17,7 @@ import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -53,6 +55,8 @@ public class Game {
     private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
+        Canvas.setMaxY(720);
+        Canvas.setMaxX(1280);
         this.arena = new Arena();
         this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
         int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
@@ -88,6 +92,7 @@ public class Game {
 
     public void update() {
         ticks++;
+        arena.update();
         player.setGoingUp(keyboard.isSpaceHeld());
         player.update();
         //player.updateEffects();
