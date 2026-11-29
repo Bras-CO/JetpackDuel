@@ -41,4 +41,13 @@ public class Player extends Character {
         y = Math.round(posY); //apply posY(float) to y(int)
         updateSpritePosition();
     }
+
+    @Override
+    public void heal(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Heal amount cannot be negative");
+        }
+
+        hp = Math.min(MAX_HP, hp + amount);
+    }
 }
