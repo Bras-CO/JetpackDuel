@@ -29,8 +29,8 @@ public class Game {
     private GameKeyboard keyboard;
     private int ticks;
     private static final int PLAYER_X = 100;
-    private static final int PLAYER_WIDTH = 109;
-    private static final int PLAYER_HEIGHT = 100;
+    private static final int PLAYER_WIDTH = 90;
+    private static final int PLAYER_HEIGHT = 80;
     private static final int PLAYER_SPEED = 0;
 
     private static final int OPPONENT_WIDTH = 109;
@@ -117,6 +117,7 @@ public class Game {
 
                 player.takeDamage(type.getDamage());
                 //player.applyEffect(new StatusEffect(type.getEffect()), type.getEffectSeconds());
+                hud.updatePlayerHP(player.getHp());
 
                 projectile.remove();
                 iterator.remove();
@@ -161,5 +162,37 @@ public class Game {
                 }
             }
         }
+    }
+
+    private void updatePowerUps() {
+        Iterator<PowerUp> iterator = powerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerUp = iterator.next();
+            powerUp.move();
+
+            if (CollisionDetector.collides(powerUp, player)) {
+                powerUp.apply(player, opponent);
+                powerUp.delete();
+                iterator.remove();
+
+            } else if (powerUp.isExpired() || powerUp.getX() + powerUp.getWidth() < 0) {
+                powerUp.delete();
+                iterator.remove();
+            }
+        }
+
+        if (ticks % POWER_UP_SPAWN_TICKS == 0) {
+            spawnPowerUp();
+        }
+    }
+
+    private void spawnPowerUp() {
+        PowerType type = PowerType.randomPower();
+
+        int x = arena.getWidth() - POWER_UP_SPAWN_MARGIN;
+        int y = (int) (Math.random() * POWER_UP_MAX_Y);
+
+        powerUps.add(new PowerUp(type, POWER_UP_LIFETIME, x, y));
     }
 }

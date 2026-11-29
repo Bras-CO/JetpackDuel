@@ -7,7 +7,7 @@ import com.grupodosfixes.jetpackduel.types.PowerType;
 
 public class PowerUp implements Collidable{
 
-    private static final int SPEED = 3;
+    private static final int SPEED = 10;
 
     private PowerType type;
     private int lifetimeTicks;
@@ -50,15 +50,15 @@ public class PowerUp implements Collidable{
     private String getImagePath() {
         switch (type) {
             case HEART:
-                return "images/power_ups/heart.png";
+                return "resources/images/power_ups/heart.png";
             case ARMOR:
-                return "images/power_ups/shield.png";
+                return "resources/images/power_ups/shield.png";
             case FLAME:
-                return "images/power_ups/player_flame.png";
+                return "resources/images/power_ups/player_flame.png";
             case LIGHTNING_STRIKE:
-                return "images/power_ups/player_lightning.png";
+                return "resources/images/power_ups/player_lightning.png";
             default:
-                return "images/power_ups/heart.png";
+                return "resources/images/power_ups/heart.png";
         }
     }
 

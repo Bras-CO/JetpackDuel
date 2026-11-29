@@ -43,7 +43,13 @@ public abstract class Character implements Collidable {
         hp = Math.max(0, hp - amount);
     }
 
-    public void heal(int amount) {}
+    public void heal(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Heal amount cannot be negative");
+        }
+
+        hp = Math.min(MAX_HP, hp + amount);
+    }
 
     public boolean isDead() {
         return hp <= 0;
