@@ -25,6 +25,10 @@ public class PowerUp implements Collidable{
         sprite.draw();
     }
 
+    public PowerType getType() {
+        return type;
+    }
+
     public void move() {
         sprite.translate(-SPEED, 0);
         x -= SPEED;
