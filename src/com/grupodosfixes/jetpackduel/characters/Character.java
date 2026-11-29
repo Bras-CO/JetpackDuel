@@ -14,7 +14,7 @@ public abstract class Character implements Collidable {
     protected int width;
     protected int height;
     protected int hp;
-    protected static final int MAX_HP = 100;
+    public static final int MAX_HP = 100;
     protected int speed;
     private Picture sprite;
     private int spriteX;

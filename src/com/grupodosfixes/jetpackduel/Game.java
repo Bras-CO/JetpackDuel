@@ -9,6 +9,7 @@ import com.grupodosfixes.jetpackduel.objects.Projectile;
 import com.grupodosfixes.jetpackduel.types.GameState;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
+import com.grupodosfixes.jetpackduel.ui.HUD;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -16,6 +17,7 @@ import java.util.List;
 
 public class Game {
     private Arena arena;
+    private HUD hud;
     private GameState state;
     private Player player;
     private Opponent opponent;
