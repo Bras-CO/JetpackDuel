@@ -25,7 +25,7 @@ public class Bullet implements Collidable {
     }
 
     public boolean isOutside(int arenaWidth) {
-        return x > arenaWidth;
+        return getWidth() > arenaWidth;
     }
 
     public void remove() {
@@ -44,7 +44,7 @@ public class Bullet implements Collidable {
 
     @Override
     public int getWidth() {
-        return WIDTH;
+        return WIDTH+x;
     }
 
     @Override
