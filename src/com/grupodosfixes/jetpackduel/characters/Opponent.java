@@ -8,7 +8,7 @@ public class Opponent extends Character {
     private int pauseTicks;
 
     public Opponent(int x, int y, int width, int height, int speed, int minY, int maxY) {
-        super(x, y, width, height, speed, "JetpackDuel/resources/images/characters/opponent.png");
+        super(x, y, width, height, speed, "resources/images/characters/opponent.png");
 
         if (speed <= 0) {
             throw new IllegalArgumentException("Speed must be positive");

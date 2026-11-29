@@ -45,6 +45,7 @@ public class Game {
         int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, 535);
         this.opponent = new Opponent(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
         this.keyboard = new GameKeyboard();
+        this.hud = new HUD();
         keyboard.init();
         state = GameState.PLAYING;
         ticksUntilProjectile = 0;
