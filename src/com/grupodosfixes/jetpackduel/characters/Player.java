@@ -14,11 +14,12 @@ public class Player extends Character {
 
     //TEMPORARY VARIABLES FOR COLLISION WITH CANVAS TOP AND BOTTOM
     private int CEILING = 0;
-    private int FLOOR   = 700;
+    private int FLOOR;
 
-    public Player(int x, int y, int width, int height, int speed) {
-        super(x, y, width, height, speed);
+    public Player(int x, int y, int width, int height, int speed, int arenaHeight) {
+        super(x, y, width, height, speed, "JetpackDuel/resources/images/characters/player.png");
         this.posY = y;
+        this.FLOOR = Math.min(arenaHeight - height, 535);
     }
 
     //method for going up or down
@@ -38,5 +39,6 @@ public class Player extends Character {
         else if (posY > FLOOR) { posY = FLOOR; velocityY = 0; }
 
         y = Math.round(posY); //apply posY(float) to y(int)
+        updateSpritePosition();
     }
 }
