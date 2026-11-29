@@ -4,6 +4,9 @@ import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
+import com.grupodosfixes.jetpackduel.input.GameMouse;
+import com.grupodosfixes.jetpackduel.objects.Bullet;
+import com.grupodosfixes.jetpackduel.objects.BulletManager;
 import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
 import com.grupodosfixes.jetpackduel.objects.Projectile;
 import com.grupodosfixes.jetpackduel.types.GameState;
@@ -37,6 +40,11 @@ public class Game {
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
 
+    //BULLET FIELDS
+    private BulletManager bullets;
+    private GameMouse mouse;
+    private static final int BULLET_DAMAGE = 10;
+
     public void init() {
         this.arena = new Arena();
         this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
@@ -47,6 +55,11 @@ public class Game {
         this.keyboard = new GameKeyboard();
         this.hud = new HUD();
         keyboard.init();
+        this.bullets = new BulletManager(arena.getWidth());
+        this.mouse = new GameMouse();
+        mouse.setPlayer(player);
+        mouse.setBullets(bullets);
+        mouse.init();
         state = GameState.PLAYING;
         ticksUntilProjectile = 0;
     }
@@ -71,6 +84,7 @@ public class Game {
         player.setGoingUp(keyboard.isSpaceHeld());
         player.update();
         //player.updateEffects();
+        updateBullets();
         opponent.update();
         updateProjectiles();
     }
@@ -117,5 +131,23 @@ public class Game {
 
     private int randomProjectileDelay() {
         return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
+    }
+
+    //method for updating player's bullets
+    private void updateBullets() {
+        bullets.update();
+
+        for (Bullet bullet : bullets.getBullets()) {
+            if (CollisionDetector.collides(bullet, opponent)) {
+                opponent.takeDamage(BULLET_DAMAGE);
+                System.out.println("Opponent hp: " + opponent.getHp());
+                bullets.removeBullet(bullet);
+
+                if (opponent.isDead()) {
+                    gameOver("Player");
+                    return;
+                }
+            }
+        }
     }
 }
