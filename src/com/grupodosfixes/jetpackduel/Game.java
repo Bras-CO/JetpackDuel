@@ -4,6 +4,9 @@ import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
+import com.grupodosfixes.jetpackduel.input.GameMouse;
+import com.grupodosfixes.jetpackduel.objects.Bullet;
+import com.grupodosfixes.jetpackduel.objects.BulletManager;
 import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
 import com.grupodosfixes.jetpackduel.objects.PowerUp;
 import com.grupodosfixes.jetpackduel.objects.Projectile;
@@ -39,6 +42,10 @@ public class Game {
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
 
+    //BULLET FIELDS
+    private BulletManager bullets;
+    private GameMouse mouse;
+    private static final int BULLET_DAMAGE = 10;
     private static final int POWER_UP_SPAWN_TICKS = 300;
     private static final int POWER_UP_LIFETIME = 300;
     private static final int POWER_UP_SPAWN_MARGIN = 100;
@@ -55,6 +62,11 @@ public class Game {
         this.keyboard = new GameKeyboard();
         this.hud = new HUD();
         keyboard.init();
+        this.bullets = new BulletManager(arena.getWidth());
+        this.mouse = new GameMouse();
+        mouse.setPlayer(player);
+        mouse.setBullets(bullets);
+        mouse.init();
         state = GameState.PLAYING;
         ticksUntilProjectile = 0;
     }
@@ -79,6 +91,7 @@ public class Game {
         player.setGoingUp(keyboard.isSpaceHeld());
         player.update();
         //player.updateEffects();
+        updateBullets();
         opponent.update();
         updateProjectiles();
         updatePowerUps();
@@ -132,36 +145,21 @@ public class Game {
         return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
     }
 
-    private void updatePowerUps() {
-        Iterator<PowerUp> iterator = powerUps.iterator();
+    //method for updating player's bullets
+    private void updateBullets() {
+        bullets.update();
 
-        while (iterator.hasNext()) {
-            PowerUp powerUp = iterator.next();
-            powerUp.move();
+        for (Bullet bullet : bullets.getBullets()) {
+            if (CollisionDetector.collides(bullet, opponent)) {
+                opponent.takeDamage(BULLET_DAMAGE);
+                System.out.println("Opponent hp: " + opponent.getHp());
+                bullets.removeBullet(bullet);
 
-            if (CollisionDetector.collides(powerUp, player)) {
-                powerUp.apply(player, opponent);
-                powerUp.delete();
-                iterator.remove();
-
-            } else if (powerUp.isExpired() || powerUp.getX() + powerUp.getWidth() < 0) {
-                powerUp.delete();
-                iterator.remove();
+                if (opponent.isDead()) {
+                    gameOver("Player");
+                    return;
+                }
             }
         }
-
-        if (ticks % POWER_UP_SPAWN_TICKS == 0) {
-            spawnPowerUp();
-        }
     }
-
-    private void spawnPowerUp() {
-        PowerType type = PowerType.randomPower();
-
-        int x = arena.getWidth() - POWER_UP_SPAWN_MARGIN;
-        int y = (int) (Math.random() * POWER_UP_MAX_Y);
-
-        powerUps.add(new PowerUp(type, POWER_UP_LIFETIME, x, y));
-    }
-
 }

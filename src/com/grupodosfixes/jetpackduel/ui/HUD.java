@@ -46,14 +46,14 @@ public class HUD {
         hpBar = new Picture(HP_BAR_X, HP_BAR_Y, "resources/images/hud/hp_bar.png");
         hpBar.draw();
 
-        opponentPortrait = new Picture(OPPONENT_PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "/resources/images/hud/opponent_portrait.png");
+        opponentPortrait = new Picture(OPPONENT_PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "resources/images/hud/opponent_portrait.png");
         opponentPortrait.draw();
 
         opponentHpBarFill = new Rectangle(OPPONENT_HP_BAR_X + FILL_OFFSET_X, HP_BAR_Y + FILL_OFFSET_Y, FILL_SIZE_WIDTH, FILL_SIZE_HEIGHT);
         opponentHpBarFill.setColor(Color.RED);
         opponentHpBarFill.fill();
 
-        opponentHpBar = new Picture(OPPONENT_HP_BAR_X, HP_BAR_Y, "/resources/images/hud/hp_bar.png");
+        opponentHpBar = new Picture(OPPONENT_HP_BAR_X, HP_BAR_Y, "resources/images/hud/hp_bar.png");
         opponentHpBar.draw();
 
     }
