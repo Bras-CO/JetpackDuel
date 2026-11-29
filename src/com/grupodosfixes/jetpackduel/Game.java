@@ -54,7 +54,7 @@ public class Game {
 
     private BulletManager bullets;
     private GameMouse mouse;
-    private static final int BULLET_DAMAGE = 10;
+    private static final int BULLET_DAMAGE = 2;
     private static final int POWER_UP_SPAWN_TICKS = 300;
     private static final int POWER_UP_LIFETIME = 300;
     private static final int POWER_UP_SPAWN_MARGIN = 100;
@@ -62,6 +62,7 @@ public class Game {
     private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
+        sound = new SoundManager();
         Canvas.setMaxY(720);
         Canvas.setMaxX(1280);
         this.arena = new Arena();
@@ -78,12 +79,13 @@ public class Game {
         mouse.setPlayer(player);
         mouse.setBullets(bullets);
         mouse.init();
+        mouse.setSound(sound);
         ticksUntilProjectile = 0;
         menuScreen = new Picture(0,0,"resources/images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
-        sound = new SoundManager();
-        mouse.setSound(sound);
+
+
     }
 
     public void setState(GameState state) {

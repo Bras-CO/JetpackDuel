@@ -2,10 +2,10 @@ package com.grupodosfixes.jetpackduel.types;
 
 public enum ProjectileType {
 
-    FLAME(10, 8, EffectType.ON_FIRE, 3, "resources/images/projectiles/fireball.png", "flame_hit_player_opponent"),       // Flame has regular speed and regular damage;
-    BOULDER(15, 5, EffectType.IMMOBILIZED, 2, "resources/images/projectiles/boulder.png", "boulder_hit_opponent"),     // Boulder is slower, but does more damage;
-    LIGHTNING(7, 10, EffectType.SHOCKED, 1, "resources/images/projectiles/lightning.png", "lightning_opponent"),     // Lightning is the fastest, but deals less damage;
-    ICE_BALL(10, 8, EffectType.SLOWED, 2, "resources/images/projectiles/ice_ball.png", "ice_ball_hit");    // Ice Ball has regular speed and regular damage;
+    FLAME(20, 15, EffectType.ON_FIRE, 3, "resources/images/projectiles/fireball.png", "flame_hit_player_opponent"),       // Flame has regular speed and regular damage;
+    BOULDER(35, 10, EffectType.IMMOBILIZED, 2, "resources/images/projectiles/boulder.png", "boulder_hit_opponent"),     // Boulder is slower, but does more damage;
+    LIGHTNING(15, 20, EffectType.SHOCKED, 1, "resources/images/projectiles/lightning.png", "lightning_opponent"),     // Lightning is the fastest, but deals less damage;
+    ICE_BALL(20, 15, EffectType.SLOWED, 2, "resources/images/projectiles/ice_ball.png", "ice_ball_hit");    // Ice Ball has regular speed and regular damage;
 
     private final int damage;
     private final int speed;

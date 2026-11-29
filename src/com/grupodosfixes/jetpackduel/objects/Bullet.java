@@ -1,35 +1,36 @@
 package com.grupodosfixes.jetpackduel.objects;
 
 import com.codeforall.online.simplegraphics.graphics.Rectangle;
+import com.codeforall.online.simplegraphics.pictures.Picture;
 
 public class Bullet implements Collidable {
 
-    private static final int WIDTH = 16;
-    private static final int HEIGHT = 6;
+    private static final int WIDTH = 48;
+    private static final int HEIGHT = 14;
     private static final int SPEED = 12; // px per frame
 
     private int x;
     private final int y;
-    private final Rectangle shape;
+    private final Picture bulletPicture;
 
     public Bullet(int x, int y) {
         this.x = x;
         this.y = y;
-        shape = new Rectangle(x, y, WIDTH, HEIGHT);
-        shape.fill();
+        bulletPicture = new Picture(getX(), getY(), "resources/images/projectiles/player_bullet.png");
+        bulletPicture.draw();
     }
 
     public void update() {
         x += SPEED;
-        shape.translate(SPEED, 0); // forward = right
+        bulletPicture.translate(SPEED, 0); // forward = right
     }
 
     public boolean isOutside(int arenaWidth) {
-        return getWidth() > arenaWidth;
+        return getX() >= arenaWidth;
     }
 
     public void remove() {
-        shape.delete(); // takes the rectangle off the canvas
+        bulletPicture.delete(); // takes the rectangle off the canvas
     }
 
     @Override
