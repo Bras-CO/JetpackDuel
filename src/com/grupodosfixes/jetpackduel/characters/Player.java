@@ -12,7 +12,6 @@ public class Player extends Character {
     private final float MAX_UP_SPEED = -7f; //negative for max speed going UP
     private final float MAX_DOWN_SPEED = 7f; //positive for max speed going DOWN
 
-    //TEMPORARY VARIABLES FOR COLLISION WITH CANVAS TOP AND BOTTOM
     private int CEILING = 0;
     private int FLOOR   = 700;
 
@@ -33,7 +32,7 @@ public class Player extends Character {
         velocityY = Math.max(MAX_UP_SPEED, Math.min(MAX_DOWN_SPEED, velocityY)); //make sure the speed does not exceed max velocity
         posY += velocityY;
 
-        //TEMPORARY COLLISION WITH CANVAS
+        //Collision with canvas
         if (posY < CEILING) { posY = CEILING; velocityY = 0; }
         else if (posY > FLOOR) { posY = FLOOR; velocityY = 0; }
 
