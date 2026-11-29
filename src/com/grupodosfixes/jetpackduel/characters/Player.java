@@ -1,5 +1,7 @@
 package com.grupodosfixes.jetpackduel.characters;
 
+import com.grupodosfixes.jetpackduel.types.EffectType;
+
 public class Player extends Character {
 
     //need to store position Y as a float
@@ -30,9 +32,24 @@ public class Player extends Character {
     //method for updating how much the player is going UP or DOWN
     @Override
     public void update() {
+        if (hasEffect(EffectType.SHOCKED)) {
+            return;
+        }
+
+        float movementMultiplier = 1.0f;
+
+        if (hasEffect(EffectType.SLOWED)|| hasEffect(EffectType.IMMOBILIZED)) {
+            movementMultiplier *= 0.5; // Reduce speed by 50% if slowed
+        }
+
+        if (hasEffect(EffectType.EMPOWERED)) {
+            movementMultiplier *= 1.5; // Increase speed by 50% if empowered
+        }
+
         velocityY += goingUp ? FLY_POWER : GRAVITY; //check if player is going up or down, apply fly power or gravity force respectively
         velocityY = Math.max(MAX_UP_SPEED, Math.min(MAX_DOWN_SPEED, velocityY)); //make sure the speed does not exceed max velocity
-        posY += velocityY;
+
+        posY += velocityY * movementMultiplier;
 
         //TEMPORARY COLLISION WITH CANVAS
         if (posY < CEILING) { posY = CEILING; velocityY = 0; }

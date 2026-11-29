@@ -3,6 +3,7 @@ package com.grupodosfixes.jetpackduel.objects;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
 import com.grupodosfixes.jetpackduel.characters.Player;
+import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.types.PowerType;
 
 public class PowerUp implements Collidable{
@@ -44,6 +45,19 @@ public class PowerUp implements Collidable{
         }
         if (type.getDamage() > 0) {
             opponent.takeDamage(type.getDamage());
+        }
+        switch (type) {
+            case ARMOR:
+                player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                break;
+            case FLAME:
+                opponent.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                break;
+            case LIGHTNING_STRIKE:
+                player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                break;
+            case HEART:
+                break;
         }
     }
 
