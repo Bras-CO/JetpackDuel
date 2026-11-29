@@ -5,8 +5,10 @@ import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
+import com.grupodosfixes.jetpackduel.objects.PowerUp;
 import com.grupodosfixes.jetpackduel.objects.Projectile;
 import com.grupodosfixes.jetpackduel.types.GameState;
+import com.grupodosfixes.jetpackduel.types.PowerType;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
@@ -36,6 +38,12 @@ public class Game {
     private int ticksUntilProjectile;
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
+
+    private static final int POWER_UP_SPAWN_TICKS = 300;
+    private static final int POWER_UP_LIFETIME = 300;
+    private static final int POWER_UP_SPAWN_MARGIN = 100;
+    private static final int POWER_UP_MAX_Y = 575;
+    private final List<PowerUp> powerUps = new ArrayList<>();
 
     public void init() {
         this.arena = new Arena();
@@ -73,6 +81,11 @@ public class Game {
         //player.updateEffects();
         opponent.update();
         updateProjectiles();
+        updatePowerUps();
+
+        if (opponent.isDead()) {
+            gameOver("Player");
+        }
     }
 
     public void gameOver(String winner) {
@@ -118,4 +131,37 @@ public class Game {
     private int randomProjectileDelay() {
         return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
     }
+
+    private void updatePowerUps() {
+        Iterator<PowerUp> iterator = powerUps.iterator();
+
+        while (iterator.hasNext()) {
+            PowerUp powerUp = iterator.next();
+            powerUp.move();
+
+            if (CollisionDetector.collides(powerUp, player)) {
+                powerUp.apply(player, opponent);
+                powerUp.delete();
+                iterator.remove();
+
+            } else if (powerUp.isExpired() || powerUp.getX() + powerUp.getWidth() < 0) {
+                powerUp.delete();
+                iterator.remove();
+            }
+        }
+
+        if (ticks % POWER_UP_SPAWN_TICKS == 0) {
+            spawnPowerUp();
+        }
+    }
+
+    private void spawnPowerUp() {
+        PowerType type = PowerType.randomPower();
+
+        int x = arena.getWidth() - POWER_UP_SPAWN_MARGIN;
+        int y = (int) (Math.random() * POWER_UP_MAX_Y);
+
+        powerUps.add(new PowerUp(type, POWER_UP_LIFETIME, x, y));
+    }
+
 }
