@@ -16,7 +16,7 @@ public class Bullet implements Collidable {
     public Bullet(int x, int y) {
         this.x = x;
         this.y = y;
-        bulletPicture = new Picture(getX(), getY(), "resources/images/projectiles/player_bullet.png");
+        bulletPicture = new Picture(getX(), getY(), "images/projectiles/player_bullet.png");
         bulletPicture.draw();
     }
 

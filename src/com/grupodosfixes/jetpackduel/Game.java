@@ -20,6 +20,8 @@ import com.grupodosfixes.jetpackduel.ui.HUD;
 import com.grupodosfixes.jetpackduel.ui.SoundManager;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -81,9 +83,18 @@ public class Game {
         mouse.init();
         mouse.setSound(sound);
         ticksUntilProjectile = 0;
-        menuScreen = new Picture(0,0,"resources/images/backgrounds/menu_screen.png");
+        menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
+
+        for (Frame frame : Frame.getFrames()) {
+            frame.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    System.exit(0);
+                }
+            });
+        }
 
 
     }
@@ -93,11 +104,16 @@ public class Game {
     }
 
     public void start() {
+        sound.playMusicOnce("menu_soundtrack");
+
         while (state == GameState.MENU) {
+
             if (keyboard.isSpaceHeld()) {
+                mouse.setEnabled(true);
                 sound.playEffect("menu_click_sound");
                 menuScreen.delete();
                 state = GameState.PLAYING;
+                sound.playMusic("game_soundtrack", 82);
 
             } try {
                 Thread.sleep(30);
@@ -147,17 +163,18 @@ public class Game {
     }
 
     public void gameOver(String winner) {
+        mouse.setEnabled(false);
         if (state == GameState.GAME_OVER) {
             return;
         }
         state = GameState.GAME_OVER;
         if (winner.equals("Player")) {
             sound.playMusicOnce("victory");
-            victoryScreen = new Picture(0,0,"resources/images/backgrounds/victory_screen.png");
+            victoryScreen = new Picture(0,0,"images/backgrounds/victory_screen.png");
             victoryScreen.draw();
         } else if (winner.equals("Opponent")) {
             sound.playMusicOnce("game_over_sad_face");
-            gameoverScreen = new Picture(0,0,"resources/images/backgrounds/game_over.png");
+            gameoverScreen = new Picture(0,0,"images/backgrounds/game_over.png");
             gameoverScreen.draw();
         }
         System.out.println("Game over! Winner: " +  winner);
