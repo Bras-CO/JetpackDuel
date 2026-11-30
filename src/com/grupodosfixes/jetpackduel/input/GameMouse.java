@@ -14,6 +14,11 @@ public class GameMouse implements MouseHandler {
     private Player player;
     private BulletManager bullets;
     private SoundManager sound;
+    private boolean enabled = false;
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
 
     public void setPlayer(Player player) {
         this.player = player;
@@ -38,7 +43,7 @@ public class GameMouse implements MouseHandler {
 
     @Override
     public void mouseClicked(MouseEvent mouseEvent) {
-        if (player != null && bullets != null) {
+        if (player != null && bullets != null && enabled) {
             bullets.shoot(player);
             sound.playEffect("bullet_firing_player");
         }

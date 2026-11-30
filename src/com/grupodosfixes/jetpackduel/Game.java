@@ -93,11 +93,16 @@ public class Game {
     }
 
     public void start() {
+        sound.playMusicOnce("menu_soundtrack");
+
         while (state == GameState.MENU) {
+
             if (keyboard.isSpaceHeld()) {
+                mouse.setEnabled(true);
                 sound.playEffect("menu_click_sound");
                 menuScreen.delete();
                 state = GameState.PLAYING;
+                sound.playMusic("game_soundtrack", 82);
 
             } try {
                 Thread.sleep(30);
@@ -147,6 +152,7 @@ public class Game {
     }
 
     public void gameOver(String winner) {
+        mouse.setEnabled(false);
         if (state == GameState.GAME_OVER) {
             return;
         }
