@@ -92,7 +92,7 @@ resources/
 
 ## 👥 Team: Grupo dos Fixes
 
-| Member | GitHub | Main contributions |
+| Member | GitHub |
 |---|---|---|
 | Joel Araújo | [@Bras-CO](https://github.com/Bras-CO) 
 | Margarida | [@margaridalerias](https://github.com/margaridalerias) 
