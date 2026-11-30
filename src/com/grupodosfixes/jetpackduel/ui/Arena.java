@@ -5,7 +5,7 @@ import com.grupodosfixes.jetpackduel.objects.Collidable;
 
 public class Arena {
 
-    private static final String BACKGROUND_PATH = "resources/images/backgrounds/arena_background_smallscreen.png";
+    private static final String BACKGROUND_PATH = "images/backgrounds/arena_background_smallscreen.png";
     private static final int SCROLL_SPEED = 2; // px per frame
 
     //storing 2 copies of the background

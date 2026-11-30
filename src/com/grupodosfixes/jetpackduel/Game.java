@@ -20,6 +20,8 @@ import com.grupodosfixes.jetpackduel.ui.HUD;
 import com.grupodosfixes.jetpackduel.ui.SoundManager;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -84,6 +86,15 @@ public class Game {
         menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
+
+        for (Frame frame : Frame.getFrames()) {
+            frame.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    System.exit(0);
+                }
+            });
+        }
 
 
     }
