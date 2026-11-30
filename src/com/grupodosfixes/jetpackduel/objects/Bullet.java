@@ -45,7 +45,7 @@ public class Bullet implements Collidable {
 
     @Override
     public int getWidth() {
-        return WIDTH+x;
+        return WIDTH;
     }
 
     @Override
