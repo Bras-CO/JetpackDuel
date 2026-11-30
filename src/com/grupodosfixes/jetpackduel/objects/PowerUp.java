@@ -67,16 +67,15 @@ public class PowerUp implements Collidable{
 
     private String getImagePath() {
         switch (type) {
-            case HEART:
-                return "resources/images/power_ups/heart.png";
+
             case ARMOR:
-                return "resources/images/power_ups/shield.png";
+                return "images/power_ups/shield.png";
             case FLAME:
-                return "resources/images/power_ups/player_flame.png";
+                return "images/power_ups/player_flame.png";
             case LIGHTNING_STRIKE:
-                return "resources/images/power_ups/player_lightning.png";
+                return "images/power_ups/player_lightning.png";
             default:
-                return "resources/images/power_ups/heart.png";
+                return "images/power_ups/heart.png";
         }
     }
 
