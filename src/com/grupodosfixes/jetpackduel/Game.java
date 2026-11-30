@@ -81,7 +81,7 @@ public class Game {
         mouse.init();
         mouse.setSound(sound);
         ticksUntilProjectile = 0;
-        menuScreen = new Picture(0,0,"resources/images/backgrounds/menu_screen.png");
+        menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
 
@@ -159,11 +159,11 @@ public class Game {
         state = GameState.GAME_OVER;
         if (winner.equals("Player")) {
             sound.playMusicOnce("victory");
-            victoryScreen = new Picture(0,0,"resources/images/backgrounds/victory_screen.png");
+            victoryScreen = new Picture(0,0,"images/backgrounds/victory_screen.png");
             victoryScreen.draw();
         } else if (winner.equals("Opponent")) {
             sound.playMusicOnce("game_over_sad_face");
-            gameoverScreen = new Picture(0,0,"resources/images/backgrounds/game_over.png");
+            gameoverScreen = new Picture(0,0,"images/backgrounds/game_over.png");
             gameoverScreen.draw();
         }
         System.out.println("Game over! Winner: " +  winner);

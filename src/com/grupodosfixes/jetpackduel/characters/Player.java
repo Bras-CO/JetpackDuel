@@ -18,7 +18,7 @@ public class Player extends Character {
     private int FLOOR;
 
     public Player(int x, int y, int width, int height, int speed, int arenaHeight) {
-        super(x, y, width, height, speed, "resources/images/characters/player.png");
+        super(x, y, width, height, speed, "images/characters/player.png");
         this.posY = y;
         this.FLOOR = Math.min(arenaHeight - height, 535);
     }
