@@ -67,13 +67,13 @@ public class Game {
 
     public void init() {
         sound = new SoundManager();
-        Canvas.setMaxY(720);
-        Canvas.setMaxX(1280);
+        Canvas.setMaxY(GameConfig.SCREEN_HEIGHT);
+        Canvas.setMaxX(GameConfig.SCREEN_WIDTH);
         this.arena = new Arena();
         this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
         int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
         int opponentY = arena.getHeight() - OPPONENT_HEIGHT - 100;
-        int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, 535);
+        int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, GameConfig.FLOOR_Y);
         this.opponentFactory = new OpponentFactory(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
         this.opponent = opponentFactory.createNextOpponent();
         this.keyboard = new GameKeyboard();
@@ -119,7 +119,7 @@ public class Game {
                 sound.playMusic("game_soundtrack", 82);
 
             } try {
-                Thread.sleep(30);
+                Thread.sleep(GameConfig.TICK_MS);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -128,7 +128,7 @@ public class Game {
         while(state == GameState.PLAYING) {
             update();
             try {
-                Thread.sleep(30);
+                Thread.sleep(GameConfig.TICK_MS);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

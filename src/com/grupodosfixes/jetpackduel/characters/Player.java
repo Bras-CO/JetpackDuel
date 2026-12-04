@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel.characters;
 
+import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
 public class Player extends Character {
@@ -20,7 +21,7 @@ public class Player extends Character {
     public Player(int x, int y, int width, int height, int speed, int arenaHeight) {
         super(x, y, width, height, speed, "images/characters/player.png");
         this.posY = y;
-        this.FLOOR = Math.min(arenaHeight - height, 535);
+        this.FLOOR = Math.min(arenaHeight - height, GameConfig.FLOOR_Y);
     }
 
     //method for going up or down

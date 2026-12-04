@@ -3,13 +3,14 @@ package com.grupodosfixes.jetpackduel.ui;
 import com.codeforall.online.simplegraphics.graphics.Color;
 import com.codeforall.online.simplegraphics.graphics.Rectangle;
 import com.codeforall.online.simplegraphics.pictures.Picture;
+import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.characters.Character;
 
 public class HUD {
 
     private static final int PORTRAIT_SIZE = 80;
     private static final int GAP = 10;
-    private static final int SCREEN_WIDTH = 1280;
+    private static final int SCREEN_WIDTH = GameConfig.SCREEN_WIDTH;
     private static final int HP_BAR_HEIGHT = 100;
     private static final int HP_BAR_WIDTH = 300;
 
