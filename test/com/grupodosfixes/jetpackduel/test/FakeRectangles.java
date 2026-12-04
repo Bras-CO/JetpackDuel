@@ -1,4 +1,4 @@
-package com.grupodosfixes.jetpackduel.testfolder;
+package com.grupodosfixes.jetpackduel.test;
 
 import com.grupodosfixes.jetpackduel.objects.Collidable;
 
