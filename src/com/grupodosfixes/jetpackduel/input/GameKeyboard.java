@@ -6,10 +6,14 @@ import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEventType;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardHandler;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class GameKeyboard implements KeyboardHandler {
 
     private Keyboard keyboard;
     private boolean spaceHeld = false;
+    private final Set<Integer> pressedKeys = new HashSet<>();
 
     public void init() {
         //keyboard needs reference to the keyboard handler
@@ -44,6 +48,9 @@ public class GameKeyboard implements KeyboardHandler {
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_SPACE) {
             spaceHeld = true;
         }
+
+        pressedKeys.add(keyboardEvent.getKey());
+
     }
 
     @Override
@@ -62,6 +69,10 @@ public class GameKeyboard implements KeyboardHandler {
         event.setKey(key);
         event.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(event);
+    }
+
+    private boolean wasPressed(int key) {
+        return pressedKeys.remove(key);
     }
 
 
