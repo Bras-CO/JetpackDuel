@@ -102,10 +102,6 @@ public class Game {
 
     }
 
-    public void setState(GameState state) {
-        this.state = state;
-    }
-
     public void start() {
         sound.playMusicOnce("menu_soundtrack");
 
@@ -180,7 +176,6 @@ public class Game {
             gameoverScreen = new Picture(0,0,"images/backgrounds/game_over.png");
             gameoverScreen.draw();
         }
-        System.out.println("Game over! Winner: " +  winner);
     }
 
     private void updateProjectiles() {
@@ -277,7 +272,7 @@ public class Game {
     }
 
     private void spawnNextOpponent() {
-        opponent.getSprite().delete();
+        opponent.delete();
         opponent = opponentFactory.createNextOpponent();
         hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
     }

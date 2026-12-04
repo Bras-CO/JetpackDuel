@@ -99,10 +99,6 @@ public abstract class Character implements Collidable, Deletable {
         }
     }
 
-    public void clearNegativeEffects() {
-        effects.removeIf(effect -> effect.getEffect().isNegative());
-    }
-
     public void updateSpritePosition() {
         sprite.translate(x - spriteX, y - spriteY);
         spriteX = x;
@@ -126,10 +122,6 @@ public abstract class Character implements Collidable, Deletable {
 
     public double getSpeed() {
         return speed;
-    }
-
-    public Picture getSprite() {
-        return sprite;
     }
 
     public LinkedList<StatusEffect> getEffects() {

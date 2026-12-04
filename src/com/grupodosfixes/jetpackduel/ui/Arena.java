@@ -53,12 +53,6 @@ public class Arena implements Deletable {
         return background1.getWidth();
     }
 
-    public boolean isOutOfBounds(Collidable collidable) {
-        return collidable.getX() < 0 || collidable.getY() < 0
-                || collidable.getX() + collidable.getWidth() > width
-                || collidable.getY() + collidable.getHeight() > getHeight();
-    }
-
     @Override
     public void delete() {
         background1.delete();
