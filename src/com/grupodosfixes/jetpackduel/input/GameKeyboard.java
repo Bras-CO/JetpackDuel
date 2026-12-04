@@ -5,17 +5,11 @@ import com.codeforall.online.simplegraphics.keyboard.Keyboard;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEventType;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardHandler;
-import com.grupodosfixes.jetpackduel.characters.Player;
 
 public class GameKeyboard implements KeyboardHandler {
 
     private Keyboard keyboard;
     private boolean spaceHeld = false;
-
-    private Player player;
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
 
     public void init() {
         //keyboard needs reference to the keyboard handler
@@ -37,6 +31,12 @@ public class GameKeyboard implements KeyboardHandler {
         //keyboard should listen to events
         keyboard.addEventListener(spacePressed);
         keyboard.addEventListener(spaceReleased);
+        addPressedEvent(KeyboardEvent.KEY_UP);
+        addPressedEvent(KeyboardEvent.KEY_DOWN);
+        addPressedEvent(KeyboardEvent.KEY_LEFT);
+        addPressedEvent(KeyboardEvent.KEY_RIGHT);
+        addPressedEvent(KeyboardEvent.KEY_ENTER);
+        addPressedEvent(KeyboardEvent.KEY_ESC);
     }
 
     @Override
@@ -55,6 +55,13 @@ public class GameKeyboard implements KeyboardHandler {
 
     public boolean isSpaceHeld() {
         return spaceHeld;
+    }
+
+    private void addPressedEvent(int key) {
+        KeyboardEvent event = new KeyboardEvent();
+        event.setKey(key);
+        event.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
+        keyboard.addEventListener(event);
     }
 
 
