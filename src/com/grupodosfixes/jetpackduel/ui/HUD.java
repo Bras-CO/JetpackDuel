@@ -5,8 +5,9 @@ import com.codeforall.online.simplegraphics.graphics.Rectangle;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.characters.Character;
+import com.grupodosfixes.jetpackduel.objects.Deletable;
 
-public class HUD {
+public class HUD implements Deletable {
 
     private static final int PORTRAIT_SIZE = 80;
     private static final int GAP = 10;
@@ -80,5 +81,16 @@ public class HUD {
         opponentHpBarFill.fill();
         opponentHpBar.delete();
         opponentHpBar.draw();
+    }
+
+    @Override
+    public void delete() {
+        portrait.delete();
+        hpBar.delete();
+        opponentPortrait.delete();
+        opponentHpBar.delete();
+        hpBarFill.delete();
+        opponentHpBarFill.delete();
+
     }
 }

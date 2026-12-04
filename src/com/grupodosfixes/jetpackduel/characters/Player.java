@@ -58,5 +58,5 @@ public class Player extends Character {
         y = Math.round(posY); //apply posY(float) to y(int)
         updateSpritePosition();
     }
-    
+
 }

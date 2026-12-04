@@ -2,8 +2,9 @@ package com.grupodosfixes.jetpackduel.ui;
 
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.objects.Collidable;
+import com.grupodosfixes.jetpackduel.objects.Deletable;
 
-public class Arena {
+public class Arena implements Deletable {
 
     private static final String BACKGROUND_PATH = "images/backgrounds/arena_background_smallscreen.png";
     private static final int SCROLL_SPEED = 2; // px per frame
@@ -56,5 +57,12 @@ public class Arena {
         return collidable.getX() < 0 || collidable.getY() < 0
                 || collidable.getX() + collidable.getWidth() > width
                 || collidable.getY() + collidable.getHeight() > getHeight();
+    }
+
+    @Override
+    public void delete() {
+        background1.delete();
+        background2.delete();
+
     }
 }
