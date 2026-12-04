@@ -232,6 +232,9 @@ public class Game {
         bullets.update();
 
         for (Bullet bullet : bullets.getBullets()) {
+            if(hitDestructibleProjectile(bullet)){
+                continue;
+            }
             if (CollisionDetector.collides(bullet, opponent)) {
                 sound.playEffect("enemy_hit");
                 opponent.takeDamage(BULLET_DAMAGE);
@@ -239,6 +242,28 @@ public class Game {
                 bullets.removeBullet(bullet);
             }
         }
+    }
+
+    private boolean hitDestructibleProjectile(Bullet bullet) {
+        Iterator<Projectile> iterator = projectiles.iterator();
+
+        while (iterator.hasNext()) {
+            Projectile projectile = iterator.next();
+
+            if (!projectile.isDestructible() || !CollisionDetector.collides(bullet, projectile)) {
+                continue;
+            }
+
+            projectile.takeDamage(BULLET_DAMAGE);
+            bullets.removeBullet(bullet);
+
+            if (projectile.isDestroyed()) {
+                projectile.remove();
+                iterator.remove();
+            }
+            return true;
+        }
+        return false;
     }
 
     private void updatePowerUps() {
