@@ -3,6 +3,7 @@ package com.grupodosfixes.jetpackduel;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.codeforall.online.simplegraphics.graphics.Canvas;
 import com.grupodosfixes.jetpackduel.characters.Opponent;
+import com.grupodosfixes.jetpackduel.characters.OpponentFactory;
 import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
@@ -32,6 +33,7 @@ public class Game {
     private GameState state;
     private Player player;
     private Opponent opponent;
+    private OpponentFactory opponentFactory;
     private GameKeyboard keyboard;
     private int ticks;
     private Picture menuScreen;
@@ -72,7 +74,8 @@ public class Game {
         int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
         int opponentY = arena.getHeight() - OPPONENT_HEIGHT - 100;
         int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, 535);
-        this.opponent = new Opponent(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
+        this.opponentFactory = new OpponentFactory(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
+        this.opponent = opponentFactory.createNextOpponent();
         this.keyboard = new GameKeyboard();
         this.hud = new HUD();
         keyboard.init();
@@ -146,7 +149,7 @@ public class Game {
         player.updateEffects();
         opponent.updateEffects();
         hud.updatePlayerHP(player.getHp());
-        hud.updateOpponentHP(opponent.getHp());
+        hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
         if (player.isDead()) {
             gameOver("Opponent");
             return;
@@ -158,7 +161,7 @@ public class Game {
         updatePowerUps();
 
         if (opponent.isDead()) {
-            gameOver("Player");
+            spawnNextOpponent();
         }
     }
 
@@ -182,6 +185,7 @@ public class Game {
 
     private void updateProjectiles() {
         Iterator<Projectile> iterator = projectiles.iterator();
+
         while (iterator.hasNext()) {
             Projectile projectile = iterator.next();
             projectile.update();
@@ -213,8 +217,9 @@ public class Game {
             int projectileCenterX = opponent.getX();
             int projectileCenterY = opponent.getY() + opponent.getHeight() / 2;
             ProjectileType projectileType = ProjectileType.randomProjectile();
+            double projectileSpeed = projectileType.getSpeed() * opponentFactory.getCurrentProjectileSpeedMultiplier();
 
-            projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType));
+            projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, projectileSpeed));
             ticksUntilProjectile = randomProjectileDelay();
         }
     }
@@ -230,13 +235,8 @@ public class Game {
             if (CollisionDetector.collides(bullet, opponent)) {
                 sound.playEffect("enemy_hit");
                 opponent.takeDamage(BULLET_DAMAGE);
-                hud.updateOpponentHP(opponent.getHp());
+                hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
                 bullets.removeBullet(bullet);
-
-                if (opponent.isDead()) {
-                    gameOver("Player");
-                    return;
-                }
             }
         }
     }
@@ -252,7 +252,7 @@ public class Game {
                 sound.playEffect(powerUp.getType().getSound());
                 powerUp.apply(player, opponent);
                 hud.updatePlayerHP(player.getHp());
-                hud.updateOpponentHP(opponent.getHp());
+                hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
                 powerUp.delete();
                 iterator.remove();
 
@@ -274,6 +274,12 @@ public class Game {
         int y = (int) (Math.random() * POWER_UP_MAX_Y);
 
         powerUps.add(new PowerUp(type, POWER_UP_LIFETIME, x, y));
+    }
+
+    private void spawnNextOpponent() {
+        opponent.getSprite().delete();
+        opponent = opponentFactory.createNextOpponent();
+        hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
     }
 
 }

@@ -64,6 +64,6 @@ public class Player extends Character {
             throw new IllegalArgumentException("Heal amount cannot be negative");
         }
 
-        hp = Math.min(MAX_HP, hp + amount);
+        hp = Math.min(BASE_HP, hp + amount);
     }
 }
