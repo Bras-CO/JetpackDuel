@@ -15,25 +15,34 @@ public abstract class Character implements Collidable {
     protected int width;
     protected int height;
     protected int hp;
-    public static final int MAX_HP = 100;
-    protected int speed;
+    public static final int BASE_HP = 100;
+    protected int maxHp = BASE_HP;
+    protected double speed;
     private Picture sprite;
     private int spriteX;
     private int spriteY;
     private LinkedList<StatusEffect> effects = new LinkedList<>();
 
-    public Character(int x, int y, int width, int height, int speed, String imagePath) {
+    public Character(int x, int y, int width, int height, double speed, String imagePath) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.speed = speed;
-        this.hp = MAX_HP;
+        this.hp = BASE_HP;
 
         sprite = new Picture(x, y, imagePath);
         sprite.draw();
         spriteX = sprite.getX();
         spriteY = sprite.getY();
+    }
+
+    protected void setMaxHp(int maxHp) {
+        if (maxHp <= 0) {
+            throw new IllegalArgumentException("Max HP must be positive");
+        }
+        this.maxHp = maxHp;
+        this.hp = maxHp;
     }
 
     public void takeDamage(int amount) {
@@ -53,7 +62,7 @@ public abstract class Character implements Collidable {
             throw new IllegalArgumentException("Heal amount cannot be negative");
         }
 
-        hp = Math.min(MAX_HP, hp + amount);
+        hp = Math.min(maxHp, hp + amount);
     }
 
     public boolean isDead() {
@@ -109,7 +118,7 @@ public abstract class Character implements Collidable {
         return hp;
     }
 
-    public int getSpeed() {
+    public double getSpeed() {
         return speed;
     }
 
@@ -139,5 +148,9 @@ public abstract class Character implements Collidable {
     @Override
     public int getHeight() {
         return height;
+    }
+
+    public int getMaxHp() {
+        return maxHp;
     }
 }

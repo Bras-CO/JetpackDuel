@@ -60,7 +60,7 @@ public class HUD {
 
     public void updatePlayerHP(int hp) {
         hpBarFill.delete();
-        int newWidth = FILL_SIZE_WIDTH * hp / Character.MAX_HP;
+        int newWidth = FILL_SIZE_WIDTH * hp / Character.BASE_HP;
         hpBarFill = new Rectangle(HP_BAR_X + FILL_OFFSET_X, HP_BAR_Y + FILL_OFFSET_Y, newWidth, FILL_SIZE_HEIGHT);
         hpBarFill.setColor(Color.GREEN);
         hpBarFill.fill();
@@ -68,10 +68,12 @@ public class HUD {
         hpBar.draw();
     }
 
-    public void updateOpponentHP(int hp) {
+    public void updateOpponentHP(int hp, int maxHp) {
         opponentHpBarFill.delete();
-        int newWidth = FILL_SIZE_WIDTH * hp / Character.MAX_HP;
+
+        int newWidth = FILL_SIZE_WIDTH * hp / maxHp;
         int pixelsLost = FILL_SIZE_WIDTH - newWidth;
+
         opponentHpBarFill = new Rectangle(OPPONENT_HP_BAR_X + FILL_OFFSET_X + pixelsLost, HP_BAR_Y + FILL_OFFSET_Y, newWidth, FILL_SIZE_HEIGHT );
         opponentHpBarFill.setColor(Color.RED);
         opponentHpBarFill.fill();

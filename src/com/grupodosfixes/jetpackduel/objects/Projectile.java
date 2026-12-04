@@ -11,22 +11,31 @@ public class Projectile implements Collidable {
     private int y;
     private final int width;
     private final int height;
+    private double speed;
+    private double preciseX;
 
     public Projectile(int centerX, int centerY, ProjectileType type) {
+        this(centerX, centerY, type, type.getSpeed());
+    }
+
+    public Projectile(int centerX, int centerY, ProjectileType type, double speed) {
         this.type = type;
+        this.speed = speed;
         this.width = type.getWidth();
         this.height = type.getHeight();
         this.x = centerX - width / 2;
         this.y = centerY - height / 2;
+        this.preciseX = x;
 
         this.sprite = new Picture(x, y, type.getImagePath());
         sprite.draw();
     }
 
     public void update() {
-        int movement = type.getSpeed();
-        x -= movement;
-        sprite.translate(-movement, 0);
+        int previousX = x;
+        preciseX -= speed;
+        x = (int) Math.round(preciseX);
+        sprite.translate(x - previousX, 0);
     }
 
     public boolean isOffScreen() {
