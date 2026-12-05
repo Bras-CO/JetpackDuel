@@ -205,7 +205,8 @@ public class PlayingState implements State{
             ProjectileType projectileType = ProjectileType.randomProjectile();
 
             if (projectileType == ProjectileType.LIGHTNING) {
-                beams.add(new LightningBeam(projectileCenterX, projectileCenterY, projectileType));
+                double speedMultiplier = opponentFactory.getCurrentProjectileSpeedMultiplier();
+                beams.add(new LightningBeam(projectileCenterX, projectileCenterY, projectileType, speedMultiplier));
             } else {
                 double projectileSpeed = projectileType.getSpeed() * opponentFactory.getCurrentProjectileSpeedMultiplier();
                 projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, projectileSpeed));
