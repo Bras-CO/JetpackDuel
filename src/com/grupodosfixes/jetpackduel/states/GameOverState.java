@@ -1,10 +1,22 @@
 package com.grupodosfixes.jetpackduel.states;
 
+import com.codeforall.online.simplegraphics.graphics.Color;
+import com.codeforall.online.simplegraphics.graphics.Text;
+import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
+import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.Game;
+import com.grupodosfixes.jetpackduel.GameConfig;
+import com.grupodosfixes.jetpackduel.ScoreManager;
 
 public class GameOverState implements State{
 
+    private static final String GAME_OVER_PATH = "images/menu/new_game_over.png";
+    private static final String HIGH_SCORE_PATH = "images/menu/new_high_score.png";
+    private static final int HIGH_SCORE_TEXT_Y = 520;
+    private static final int GAME_OVER_TEXT_Y = 630;
     private final Game game;
+    private Picture background;
+    private Text message;
 
     public GameOverState(Game game) {
         this.game = game;
@@ -12,16 +24,40 @@ public class GameOverState implements State{
 
     @Override
     public void enter() {
+        game.getKeyboard().clearPressedKeys();
+        ScoreManager score = game.getScore();
 
+        boolean newHighScore = score.isNewHighScore();
+        score.updateHighScore();
+
+        String path = newHighScore ? HIGH_SCORE_PATH : GAME_OVER_PATH;
+        background = new Picture(0, 0, path);
+        background.draw();
+
+        String text = "You have defeated " + score.getKills()
+                + " enemies and made it to round " + score.getRound() + "!";
+        int textY = newHighScore ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
+        message = new Text(0 , textY, text);
+        message.translate((GameConfig.SCREEN_WIDTH - message.getWidth()) / 2.0, 0);
+        message.setColor(Color.WHITE);
+        message.grow(message.getWidth() / 2.0, 10);
+        message.draw();
+
+        game.getSound().playMusicOnce("game_over_sad_face");
     }
 
     @Override
     public State update() {
+        if (game.getKeyboard().wasPressed(KeyboardEvent.KEY_ENTER)) {
+            game.getSound().playEffect("menu_click_sound");
+            return new MenuState(game);
+        }
         return this;
     }
 
     @Override
     public void exit() {
-
+        background.delete();
+        message.delete();
     }
 }
