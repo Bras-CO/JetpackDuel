@@ -38,8 +38,6 @@ public class Projectile implements Collidable {
             sprite.setColor(Color.RED);
         } else if(this.type == ProjectileType.BOULDER){
             sprite.setColor(Color.ORANGE);
-        } else if(this.type == ProjectileType.LIGHTNING){
-            sprite.setColor(Color.YELLOW);
         } else if(this.type == ProjectileType.ICE_BALL){
             sprite.setColor(Color.BLUE);
         }
