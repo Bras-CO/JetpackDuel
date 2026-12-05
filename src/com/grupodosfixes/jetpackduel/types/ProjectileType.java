@@ -3,7 +3,7 @@ package com.grupodosfixes.jetpackduel.types;
 public enum ProjectileType {
 
     FLAME(20, 15, EffectType.ON_FIRE, 3, "images/projectiles/fireball.png", "flame_hit_player_opponent", 64,  42,  0),
-    BOULDER(35, 5, EffectType.IMMOBILIZED, 2, "images/projectiles/boulder.png", "boulder_hit_opponent", 200,  200, 20),
+    BOULDER(35, 5, EffectType.IMMOBILIZED, 2, "images/projectiles/big_boulder.png", "boulder_hit_opponent", 200,  200, 20),
     LIGHTNING(15, 20, EffectType.SHOCKED, 1, "images/projectiles/lightning.png", "lightning_opponent", 64,  42,  0),
     ICE_BALL(20, 15, EffectType.SLOWED, 2, "images/projectiles/ice_ball.png", "ice_ball_hit", 64,  42,  0);
 

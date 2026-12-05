@@ -2,6 +2,7 @@ package com.grupodosfixes.jetpackduel.ui;
 
 import com.codeforall.online.simplegraphics.graphics.Color;
 import com.codeforall.online.simplegraphics.graphics.Rectangle;
+import com.codeforall.online.simplegraphics.graphics.Text;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.characters.Character;
@@ -14,6 +15,8 @@ public class HUD implements Deletable {
     private static final int SCREEN_WIDTH = GameConfig.SCREEN_WIDTH;
     private static final int HP_BAR_HEIGHT = 100;
     private static final int HP_BAR_WIDTH = 300;
+    private static final int HIGHSCORE_WIDTH = 439;
+    private static final int HIGHSCORE_Y = 2;
 
     private static final int FILL_OFFSET_X = 23;
     private static final int FILL_OFFSET_Y = 38;
@@ -28,6 +31,11 @@ public class HUD implements Deletable {
     private static final int HP_BAR_X = PORTRAIT_POSITION_X + PORTRAIT_SIZE + GAP;
     private static final int HP_BAR_Y = PORTRAIT_POSITION_Y + (PORTRAIT_SIZE - HP_BAR_HEIGHT) / 2;
 
+    private static final int KILLS_X = 563;
+    private static final int KILLS_Y = 59;
+    private static final int ROUNDS_X = 790;
+    private static final int ROUNDS_Y = 59;
+
 
 
     private Picture portrait;
@@ -36,8 +44,25 @@ public class HUD implements Deletable {
     private Picture opponentPortrait;
     private Picture opponentHpBar;
     private Rectangle opponentHpBarFill;
+    private Picture highscore;
+    private Text roundsText;
+    private Text killsText;
+    private int killsCenterX;
+    private int roundsCenterX;
 
     public HUD() {
+        highscore = new Picture((SCREEN_WIDTH / 2) - (HIGHSCORE_WIDTH / 2), HIGHSCORE_Y, "images/hud/highscore_hud.png");
+        highscore.draw();
+        roundsText = new Text(ROUNDS_X, ROUNDS_Y, "1");
+        roundsText.draw();
+        roundsText.setColor(Color.YELLOW);
+        roundsText.grow(8, 18);
+        roundsCenterX = roundsText.getX() + roundsText.getWidth() / 2;
+        killsText = new Text(KILLS_X, KILLS_Y, "0");
+        killsText.draw();
+        killsText.setColor(Color.YELLOW);
+        killsText.grow(8, 18);
+        killsCenterX = killsText.getX() + killsText.getWidth() / 2;
         portrait = new Picture(PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "images/hud/player_portrait.png");
         portrait.draw();
 
@@ -57,6 +82,19 @@ public class HUD implements Deletable {
 
         opponentHpBar = new Picture(OPPONENT_HP_BAR_X, HP_BAR_Y, "images/hud/hp_bar.png");
         opponentHpBar.draw();
+
+    }
+
+    public void centerText (Text text, int centerX) {
+        int targetX = centerX - text.getWidth() / 2;
+        text.translate(targetX - text.getX(), 0);
+    }
+
+    public void updateScore(int kills, int round) {
+        roundsText.setText("" + round);
+        killsText.setText("" + kills);
+        centerText(roundsText, roundsCenterX);
+        centerText(killsText, killsCenterX);
 
     }
 
@@ -91,6 +129,9 @@ public class HUD implements Deletable {
         opponentHpBar.delete();
         hpBarFill.delete();
         opponentHpBarFill.delete();
+        roundsText.delete();
+        killsText.delete();
+        highscore.delete();
 
     }
 }
