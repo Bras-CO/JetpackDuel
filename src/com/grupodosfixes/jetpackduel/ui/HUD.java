@@ -50,19 +50,24 @@ public class HUD implements Deletable {
     private int killsCenterX;
     private int roundsCenterX;
 
-    public HUD() {
-        highscore = new Picture((SCREEN_WIDTH / 2) - (HIGHSCORE_WIDTH / 2), HIGHSCORE_Y, "images/hud/highscore_hud.png");
-        highscore.draw();
-        roundsText = new Text(ROUNDS_X, ROUNDS_Y, "1");
-        roundsText.draw();
-        roundsText.setColor(Color.YELLOW);
-        roundsText.grow(8, 18);
-        roundsCenterX = roundsText.getX() + roundsText.getWidth() / 2;
-        killsText = new Text(KILLS_X, KILLS_Y, "0");
-        killsText.draw();
-        killsText.setColor(Color.YELLOW);
-        killsText.grow(8, 18);
-        killsCenterX = killsText.getX() + killsText.getWidth() / 2;
+    public HUD(boolean showScoreboard) {
+        if (showScoreboard) {
+            highscore = new Picture((SCREEN_WIDTH / 2) - (HIGHSCORE_WIDTH / 2), HIGHSCORE_Y, "images/hud/highscore_hud.png");
+            highscore.draw();
+
+            roundsText = new Text(ROUNDS_X, ROUNDS_Y, "1");
+            roundsText.draw();
+            roundsText.setColor(Color.YELLOW);
+            roundsText.grow(8, 18);
+            roundsCenterX = roundsText.getX() + roundsText.getWidth() / 2;
+
+            killsText = new Text(KILLS_X, KILLS_Y, "0");
+            killsText.draw();
+            killsText.setColor(Color.YELLOW);
+            killsText.grow(8, 18);
+            killsCenterX = killsText.getX() + killsText.getWidth() / 2;
+        }
+
         portrait = new Picture(PORTRAIT_POSITION_X, PORTRAIT_POSITION_Y, "images/hud/player_portrait.png");
         portrait.draw();
 
@@ -91,11 +96,14 @@ public class HUD implements Deletable {
     }
 
     public void updateScore(int kills, int round) {
+        if (killsText == null) {
+            return;
+        }
+
         roundsText.setText("" + round);
         killsText.setText("" + kills);
         centerText(roundsText, roundsCenterX);
         centerText(killsText, killsCenterX);
-
     }
 
     public void updatePlayerHP(int hp) {
@@ -132,9 +140,14 @@ public class HUD implements Deletable {
         opponentHpBar.delete();
         hpBarFill.delete();
         opponentHpBarFill.delete();
-        roundsText.delete();
-        killsText.delete();
-        highscore.delete();
-
+        if (roundsText != null) {
+            roundsText.delete();
+        }
+        if (killsText != null) {
+            killsText.delete();
+        }
+        if (highscore != null) {
+            highscore.delete();
+        }
     }
 }
