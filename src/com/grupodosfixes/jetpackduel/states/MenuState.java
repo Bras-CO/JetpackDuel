@@ -12,7 +12,7 @@ public class MenuState implements State{
 
     @Override
     public void enter() {
-
+        System.out.println("Entrei no menu!");
     }
 
     @Override

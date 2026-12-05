@@ -9,6 +9,7 @@ import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.*;
+import com.grupodosfixes.jetpackduel.states.MenuState;
 import com.grupodosfixes.jetpackduel.states.State;
 import com.grupodosfixes.jetpackduel.types.GameState;
 import com.grupodosfixes.jetpackduel.types.PowerType;
@@ -71,23 +72,23 @@ public class Game {
         sound = new SoundManager();
         Canvas.setMaxY(GameConfig.SCREEN_HEIGHT);
         Canvas.setMaxX(GameConfig.SCREEN_WIDTH);
-        this.arena = new Arena();
-        this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
-        int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
+        /*this.arena = new Arena();*/
+        /*this.player = new Player(PLAYER_X, arena.getHeight()/2 - PLAYER_HEIGHT/2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());*/
+        /*int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
         int opponentY = arena.getHeight() - OPPONENT_HEIGHT - 100;
         int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, GameConfig.FLOOR_Y);
         this.opponentFactory = new OpponentFactory(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT, OPPONENT_SPEED, 0, opponentMaxY);
-        this.opponent = opponentFactory.createNextOpponent();
+        this.opponent = opponentFactory.createNextOpponent();*/
         this.keyboard = new GameKeyboard();
-        this.hud = new HUD();
+        /*this.hud = new HUD();*/
         keyboard.init();
-        this.bullets = new BulletManager(arena.getWidth());
+        /*this.bullets = new BulletManager(arena.getWidth());
         this.mouse = new GameMouse(player, bullets, sound);
         mouse.init();
         ticksUntilProjectile = 0;
         menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
-        state = GameState.MENU;
+        state = GameState.MENU;*/
         score = new ScoreManager();
 
         for (Frame frame : Frame.getFrames()) {
@@ -102,7 +103,7 @@ public class Game {
     }
 
     public void start() {
-        sound.playMusicOnce("menu_soundtrack");
+        /*sound.playMusicOnce("menu_soundtrack");
 
         gameTimer = new Timer(GameConfig.TICK_MS, event -> {
             if (state == GameState.MENU) {
@@ -124,6 +125,21 @@ public class Game {
                 }
             } else {
                 gameTimer.stop();
+            }
+        });
+
+        gameTimer.start();*/
+
+        currentState = new MenuState(this);
+        currentState.enter();
+
+        gameTimer = new Timer(GameConfig.TICK_MS,event -> {
+            State next = currentState.update();
+
+            if (next != currentState) {
+                currentState.exit();
+                currentState = next;
+                currentState.enter();
             }
         });
 
