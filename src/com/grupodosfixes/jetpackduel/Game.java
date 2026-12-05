@@ -85,6 +85,7 @@ public class Game {
         menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
+        hud.updateScore(25, 8);
 
         for (Frame frame : Frame.getFrames()) {
             frame.addWindowListener(new WindowAdapter() {
