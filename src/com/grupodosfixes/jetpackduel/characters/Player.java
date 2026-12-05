@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel.characters;
 
+import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
 public class Player extends Character {
@@ -9,18 +10,18 @@ public class Player extends Character {
     private float velocityY = 0;
     private boolean goingUp = false; //bool for storing if player is going up or down
 
-    private final float FLY_POWER = -0.8f; //negative for how fast player accelerates UPWARDS
-    private final float GRAVITY =  0.8f; //positive for how fast player accelerates DOWNWARDS
-    private final float MAX_UP_SPEED = -7f; //negative for max speed going UP
-    private final float MAX_DOWN_SPEED = 7f; //positive for max speed going DOWN
+    private static final float FLY_POWER = -0.8f; //negative for how fast player accelerates UPWARDS
+    private static final float GRAVITY =  0.8f; //positive for how fast player accelerates DOWNWARDS
+    private static final float MAX_UP_SPEED = -7f; //negative for max speed going UP
+    private static final float MAX_DOWN_SPEED = 7f; //positive for max speed going DOWN
 
-    private int CEILING = 0;
-    private int FLOOR;
+    private static final int CEILING = 0;
+    private final int floor;
 
     public Player(int x, int y, int width, int height, int speed, int arenaHeight) {
         super(x, y, width, height, speed, "images/characters/player.png");
         this.posY = y;
-        this.FLOOR = Math.min(arenaHeight - height, 535);
+        this.floor = Math.min(arenaHeight - height, GameConfig.FLOOR_Y);
     }
 
     //method for going up or down
@@ -52,18 +53,10 @@ public class Player extends Character {
 
         //Collision with canvas
         if (posY < CEILING) { posY = CEILING; velocityY = 0; }
-        else if (posY > FLOOR) { posY = FLOOR; velocityY = 0; }
+        else if (posY > floor) { posY = floor; velocityY = 0; }
 
         y = Math.round(posY); //apply posY(float) to y(int)
         updateSpritePosition();
     }
 
-    @Override
-    public void heal(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Heal amount cannot be negative");
-        }
-
-        hp = Math.min(BASE_HP, hp + amount);
-    }
 }

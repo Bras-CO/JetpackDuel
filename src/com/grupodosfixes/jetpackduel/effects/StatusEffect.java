@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel.effects;
 
+import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
 public class StatusEffect {
@@ -11,7 +12,7 @@ public class StatusEffect {
 
     public StatusEffect(EffectType effect, int seconds) {
         this.effect = effect;
-        this.ticksRemaining = seconds * 30;
+        this.ticksRemaining = seconds * GameConfig.TICKS_PER_SECOND;
         this.ticksElapsed = 0;
     }
 
@@ -29,7 +30,7 @@ public class StatusEffect {
     }
 
     public boolean isFireDamageTick() {
-        return ticksElapsed % 30 == 0;
+        return ticksElapsed % GameConfig.TICKS_PER_SECOND == 0;
     }
 
     public int consumeFireDamage() {
