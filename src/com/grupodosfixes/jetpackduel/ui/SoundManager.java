@@ -90,10 +90,11 @@ public class SoundManager {
     public void playMusicOnce(String fileName) {
         stopMusic();
         music = loadClip("/sounds/music/" + fileName + ".wav");
-        music.start();
         if (music == null) {
             return;
         }
+        music.start();
+
     }
 
     public void stopMusic() {

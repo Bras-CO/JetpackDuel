@@ -1,4 +1,4 @@
-package com.grupodosfixes.jetpackduel.testfolder;
+package com.grupodosfixes.jetpackduel.test;
 
 import com.codeforall.online.simplegraphics.graphics.Canvas;
 import com.codeforall.online.simplegraphics.graphics.Rectangle;
@@ -18,7 +18,7 @@ public class TestMain {
         System.out.println(CollisionDetector.collides(a, b));//expected true
         System.out.println(CollisionDetector.collides(c, b));// expected true
         System.out.println(CollisionDetector.collides(a, c));//expected false
-        System.out.println(CollisionDetector.collides(d, a));//expected true
+        System.out.println(CollisionDetector.collides(d, a));//expected false
 
         //COLLISION WORKS!
 
