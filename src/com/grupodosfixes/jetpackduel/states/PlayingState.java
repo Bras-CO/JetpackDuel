@@ -89,6 +89,7 @@ public class PlayingState implements State{
         opponent = opponentFactory.createNextOpponent();
 
         hud = new HUD();
+        hud.updateScore(score.getKills(), score.getRound());
 
         bullets = new BulletManager(arena.getWidth());
         mouse = new GameMouse(player, bullets, sound);
@@ -137,6 +138,7 @@ public class PlayingState implements State{
             }
             score.addKill();
             score.nextRound();
+            hud.updateScore(score.getKills(), score.getRound());
             spawnNextOpponent();
         }
 
