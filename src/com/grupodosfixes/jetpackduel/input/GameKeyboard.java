@@ -75,5 +75,8 @@ public class GameKeyboard implements KeyboardHandler {
         return pressedKeys.remove(key);
     }
 
+    public void clearPressedKeys() {
+        pressedKeys.clear();
+    }
 
 }

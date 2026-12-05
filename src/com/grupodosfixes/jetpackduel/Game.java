@@ -133,7 +133,7 @@ public class Game {
         currentState = new MenuState(this);
         currentState.enter();
 
-        gameTimer = new Timer(GameConfig.TICK_MS,event -> {
+        gameTimer = new Timer(GameConfig.TICK_MS, event -> {
             State next = currentState.update();
 
             if (next != currentState) {
