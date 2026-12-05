@@ -11,21 +11,19 @@ import com.grupodosfixes.jetpackduel.ui.SoundManager;
 public class GameMouse implements MouseHandler {
 
     private Mouse mouse;
-    private Player player;
-    private BulletManager bullets;
-    private SoundManager sound;
+    private final Player player;
+    private final BulletManager bullets;
+    private final SoundManager sound;
     private boolean enabled = false;
+
+    public GameMouse(Player player, BulletManager bullets, SoundManager sound) {
+        this.player = player;
+        this.bullets = bullets;
+        this.sound = sound;
+    }
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
-    }
-
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
-
-    public void setBullets(BulletManager bullets) {
-        this.bullets = bullets;
     }
 
     public void init() {
@@ -33,17 +31,9 @@ public class GameMouse implements MouseHandler {
         mouse.addEventListener(MouseEventType.MOUSE_CLICKED);
     }
 
-    public SoundManager getSound() {
-        return sound;
-    }
-
-    public void setSound(SoundManager sound) {
-        this.sound = sound;
-    }
-
     @Override
     public void mouseClicked(MouseEvent mouseEvent) {
-        if (player != null && bullets != null && enabled) {
+        if (enabled) {
             bullets.shoot(player);
             sound.playEffect("bullet_firing_player");
         }
