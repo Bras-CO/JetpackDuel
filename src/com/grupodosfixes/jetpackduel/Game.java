@@ -8,11 +8,7 @@ import com.grupodosfixes.jetpackduel.characters.Player;
 import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
-import com.grupodosfixes.jetpackduel.objects.Bullet;
-import com.grupodosfixes.jetpackduel.objects.BulletManager;
-import com.grupodosfixes.jetpackduel.objects.CollisionDetector;
-import com.grupodosfixes.jetpackduel.objects.PowerUp;
-import com.grupodosfixes.jetpackduel.objects.Projectile;
+import com.grupodosfixes.jetpackduel.objects.*;
 import com.grupodosfixes.jetpackduel.types.GameState;
 import com.grupodosfixes.jetpackduel.types.PowerType;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
@@ -52,6 +48,7 @@ public class Game {
     private static final int OPPONENT_SPEED = 5;
 
     private final List<Projectile> projectiles = new ArrayList<>();
+    private final List<LightningBeam> beams = new ArrayList<>();
     private int ticksUntilProjectile;
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
@@ -158,6 +155,7 @@ public class Game {
         opponent.update();
         updateBullets();
         updateProjectiles();
+        updateBeams();
         updatePowerUps();
 
         if (opponent.isDead()) {
@@ -217,15 +215,50 @@ public class Game {
             int projectileCenterX = opponent.getX();
             int projectileCenterY = opponent.getY() + opponent.getHeight() / 2;
             ProjectileType projectileType = ProjectileType.randomProjectile();
-            double projectileSpeed = projectileType.getSpeed() * opponentFactory.getCurrentProjectileSpeedMultiplier();
 
-            projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, projectileSpeed));
+            if (projectileType == ProjectileType.LIGHTNING) {
+                beams.add(new LightningBeam(projectileCenterX, projectileCenterY, projectileType));
+            } else {
+                double projectileSpeed = projectileType.getSpeed() * opponentFactory.getCurrentProjectileSpeedMultiplier();
+                projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, projectileSpeed));
+            }
             ticksUntilProjectile = randomProjectileDelay();
         }
     }
 
     private int randomProjectileDelay() {
         return MIN_PROJECTILE_DELAY_TICKS + (int) (Math.random() * (MAX_PROJECTILE_DELAY_TICKS - MIN_PROJECTILE_DELAY_TICKS + 1));
+    }
+
+    private void updateBeams() {
+        Iterator<LightningBeam> iterator = beams.iterator();
+
+        while (iterator.hasNext()) {
+            LightningBeam beam = iterator.next();
+            beam.update();
+
+            if (beam.isFinished()) {
+                iterator.remove();
+                continue;
+            }
+
+            // damage only once per beam, even though the line stays on screen for a while
+            if (!beam.hasHit() && CollisionDetector.collides(beam, player)) {
+                beam.markHit();
+                ProjectileType type = beam.getType();
+                sound.playEffect(type.getHitSound());
+                sound.playEffect("player_hit");
+
+                player.takeDamage(type.getDamage());
+                player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                hud.updatePlayerHP(player.getHp());
+
+                if (player.isDead()) {
+                    gameOver("Opponent");
+                    return;
+                }
+            }
+        }
     }
 
     private void updateBullets() {
