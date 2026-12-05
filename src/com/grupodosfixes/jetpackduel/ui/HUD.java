@@ -30,13 +30,13 @@ public class HUD implements Deletable {
     private static final int OPPONENT_HP_BAR_X = OPPONENT_PORTRAIT_POSITION_X - GAP - HP_BAR_WIDTH;
     private static final int HP_BAR_X = PORTRAIT_POSITION_X + PORTRAIT_SIZE + GAP;
     private static final int HP_BAR_Y = PORTRAIT_POSITION_Y + (PORTRAIT_SIZE - HP_BAR_HEIGHT) / 2;
+    private int playerFillWidth = FILL_SIZE_WIDTH;
+    private int opponentFillWidth = FILL_SIZE_WIDTH;
 
     private static final int KILLS_X = 563;
     private static final int KILLS_Y = 59;
     private static final int ROUNDS_X = 790;
     private static final int ROUNDS_Y = 59;
-
-
 
     private Picture portrait;
     private Picture hpBar;
@@ -99,26 +99,29 @@ public class HUD implements Deletable {
     }
 
     public void updatePlayerHP(int hp) {
-        hpBarFill.delete();
-        int newWidth = FILL_SIZE_WIDTH * hp / Character.BASE_HP;
-        hpBarFill = new Rectangle(HP_BAR_X + FILL_OFFSET_X, HP_BAR_Y + FILL_OFFSET_Y, newWidth, FILL_SIZE_HEIGHT);
-        hpBarFill.setColor(Color.GREEN);
-        hpBarFill.fill();
-        hpBar.delete();
-        hpBar.draw();
+        int clampedHp = Math.max(0, Math.min(hp, Character.BASE_HP));
+        int newWidth = FILL_SIZE_WIDTH * clampedHp / Character.BASE_HP;
+        int widthChange = newWidth - playerFillWidth;
+
+        if (widthChange != 0) {
+            double halfWidthChange = widthChange / 2.0;
+            hpBarFill.translate(halfWidthChange, 0);
+            hpBarFill.grow(halfWidthChange, 0);
+            playerFillWidth = newWidth;
+        }
     }
 
     public void updateOpponentHP(int hp, int maxHp) {
-        opponentHpBarFill.delete();
+        int clampedHp = Math.max(0, Math.min(hp, maxHp));
+        int newWidth = FILL_SIZE_WIDTH * clampedHp / maxHp;
+        int widthChange = newWidth - opponentFillWidth;
 
-        int newWidth = FILL_SIZE_WIDTH * hp / maxHp;
-        int pixelsLost = FILL_SIZE_WIDTH - newWidth;
-
-        opponentHpBarFill = new Rectangle(OPPONENT_HP_BAR_X + FILL_OFFSET_X + pixelsLost, HP_BAR_Y + FILL_OFFSET_Y, newWidth, FILL_SIZE_HEIGHT );
-        opponentHpBarFill.setColor(Color.RED);
-        opponentHpBarFill.fill();
-        opponentHpBar.delete();
-        opponentHpBar.draw();
+        if (widthChange != 0) {
+            double halfWidthChange = widthChange / 2.0;
+            opponentHpBarFill.translate(-halfWidthChange, 0);
+            opponentHpBarFill.grow(halfWidthChange, 0);
+            opponentFillWidth = newWidth;
+        }
     }
 
     @Override
