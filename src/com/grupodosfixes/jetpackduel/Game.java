@@ -80,11 +80,8 @@ public class Game {
         this.hud = new HUD();
         keyboard.init();
         this.bullets = new BulletManager(arena.getWidth());
-        this.mouse = new GameMouse();
-        mouse.setPlayer(player);
-        mouse.setBullets(bullets);
+        this.mouse = new GameMouse(player, bullets, sound);
         mouse.init();
-        mouse.setSound(sound);
         ticksUntilProjectile = 0;
         menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
