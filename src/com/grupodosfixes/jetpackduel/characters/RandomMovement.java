@@ -48,6 +48,6 @@ public class RandomMovement implements MovementStrategy {
     }
 
     private void pauseAndChangeDirection() {
-        pauseTicks = 8 + (int) (Math.random() * 23);
+        pauseTicks = 1;
     }
 }

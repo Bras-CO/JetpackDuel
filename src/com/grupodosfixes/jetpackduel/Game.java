@@ -16,6 +16,7 @@ import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
 import com.grupodosfixes.jetpackduel.ui.SoundManager;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -61,6 +62,7 @@ public class Game {
     private static final int POWER_UP_SPAWN_MARGIN = 100;
     private static final int POWER_UP_MAX_Y = 575;
     private final List<PowerUp> powerUps = new ArrayList<>();
+    private Timer gameTimer;
 
     public void init() {
         sound = new SoundManager();
@@ -99,30 +101,30 @@ public class Game {
     public void start() {
         sound.playMusicOnce("menu_soundtrack");
 
-        while (state == GameState.MENU) {
-
-            if (keyboard.isSpaceHeld()) {
-                mouse.setEnabled(true);
-                sound.playEffect("menu_click_sound");
-                menuScreen.delete();
-                state = GameState.PLAYING;
-                sound.playMusic("game_soundtrack", 82);
-
-            } try {
-                Thread.sleep(GameConfig.TICK_MS);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+        gameTimer = new Timer(GameConfig.TICK_MS, event -> {
+            if (state == GameState.MENU) {
+                if (keyboard.isSpaceHeld()) {
+                    mouse.setEnabled(true);
+                    sound.playEffect("menu_click_sound");
+                    menuScreen.delete();
+                    state = GameState.PLAYING;
+                    sound.playMusic("game_soundtrack", 82);
+                }
+                return;
             }
-        }
 
-        while(state == GameState.PLAYING) {
-            update();
-            try {
-                Thread.sleep(GameConfig.TICK_MS);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+            if(state == GameState.PLAYING) {
+                update();
+
+                if(state == GameState.GAME_OVER) {
+                    gameTimer.stop();
+                }
+            } else {
+                gameTimer.stop();
             }
-        }
+        });
+
+        gameTimer.start();
     }
 
     public void update() {
