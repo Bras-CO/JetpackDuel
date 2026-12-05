@@ -18,16 +18,19 @@ public class LightningBeam implements Collidable {
     private final int originX;
     private final int y;
 
+    private final double speedMultiplier;
+    private double tickCounter = 0;
+
     // index 0 is the rightmost segment, the last one is the leftmost
     //private final List<Picture> segments = new ArrayList<>();
     private final List<Rectangle> segments = new ArrayList<>();
     private int leftX;
     private boolean shrinking = false;
     private boolean hasHit = false;
-    private int tickCounter = 0;
 
-    public LightningBeam(int originX, int centerY, ProjectileType type) {
+    public LightningBeam(int originX, int centerY, ProjectileType type, double speedMultiplier) {
         this.type = type;
+        this.speedMultiplier = speedMultiplier;
         this.segmentWidth = type.getWidth();
         this.segmentHeight = type.getHeight();
         this.originX = originX;
@@ -36,15 +39,16 @@ public class LightningBeam implements Collidable {
     }
 
     public void update() {
-        if (++tickCounter < TICKS_PER_STEP) {
-            return;
-        }
-        tickCounter = 0;
+        tickCounter += speedMultiplier;
 
-        if (shrinking) {
-            removeRightmostSegment();
-        } else {
-            addLeftSegment();
+        while (tickCounter >= TICKS_PER_STEP && !isFinished()) {
+            tickCounter -= TICKS_PER_STEP;
+
+            if (shrinking) {
+                removeRightmostSegment();
+            } else {
+                addLeftSegment();
+            }
         }
     }
 
