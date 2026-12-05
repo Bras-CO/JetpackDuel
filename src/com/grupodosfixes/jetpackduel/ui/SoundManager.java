@@ -8,9 +8,57 @@ import java.util.Map;
 public class SoundManager {
 
     private Clip music;
+    private int musicLevel = 10;
+    private int effectsLevel = 10;
 
     private Map<String, Clip> sounds = new HashMap<>();
 
+    private void applyVolume(Clip clip, int level) {
+        if (clip == null || !clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+            return;
+        }
+        FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        if (level == 0) {
+            gain.setValue(gain.getMinimum());
+        }
+        else {
+            gain.setValue((float) (20 * Math.log10(level / 10.0)));
+        }
+
+    }
+
+    public void setMusicVolume(int musicLevel) {
+        if (musicLevel >= 10) {
+            musicLevel = 10;
+        }
+        if (musicLevel <= 0) {
+            musicLevel = 0;
+        }
+        this.musicLevel = musicLevel;
+        applyVolume(music, musicLevel);
+    }
+
+    public void setEffectsVolume(int effectsLevel) {
+        if (effectsLevel >= 10) {
+            effectsLevel = 10;
+        }
+        if (effectsLevel <= 0) {
+            effectsLevel = 0;
+        }
+        this.effectsLevel = effectsLevel;
+        for (Clip sound : sounds.values()) {
+            applyVolume(sound, effectsLevel);
+
+        }
+    }
+
+    public int getMusicLevel() {
+        return musicLevel;
+    }
+
+    public int getEffectsLevel() {
+        return effectsLevel;
+    }
 
     private Clip loadClip(String path) {
         URL url = getClass().getResource(path);
@@ -82,6 +130,7 @@ public class SoundManager {
         if (music == null) {
             return;
         }
+        applyVolume(music, musicLevel);
         int startFrame = (int) (loopStartSeconds * music.getFormat().getFrameRate());
         music.setLoopPoints(startFrame, -1);
         music.loop(Clip.LOOP_CONTINUOUSLY);
@@ -93,6 +142,7 @@ public class SoundManager {
         if (music == null) {
             return;
         }
+        applyVolume(music, musicLevel);
         music.start();
 
     }
