@@ -9,6 +9,7 @@ import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.*;
+import com.grupodosfixes.jetpackduel.states.State;
 import com.grupodosfixes.jetpackduel.types.GameState;
 import com.grupodosfixes.jetpackduel.types.PowerType;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
@@ -37,6 +38,8 @@ public class Game {
     private Picture victoryScreen;
     private Picture gameoverScreen;
     private SoundManager sound;
+    private ScoreManager score;
+    private State currentState;
 
 
     private static final int PLAYER_X = 100;
@@ -85,6 +88,7 @@ public class Game {
         menuScreen = new Picture(0,0,"images/backgrounds/menu_screen.png");
         menuScreen.draw();
         state = GameState.MENU;
+        score = new ScoreManager();
 
         for (Frame frame : Frame.getFrames()) {
             frame.addWindowListener(new WindowAdapter() {
@@ -94,7 +98,6 @@ public class Game {
                 }
             });
         }
-
 
     }
 
@@ -334,4 +337,15 @@ public class Game {
         hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
     }
 
+    public GameKeyboard getKeyboard() {
+        return keyboard;
+    }
+
+    public SoundManager getSound() {
+        return sound;
+    }
+
+    public ScoreManager getScore() {
+        return score;
+    }
 }
