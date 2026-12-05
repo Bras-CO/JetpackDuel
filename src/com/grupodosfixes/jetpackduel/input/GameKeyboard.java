@@ -71,9 +71,12 @@ public class GameKeyboard implements KeyboardHandler {
         keyboard.addEventListener(event);
     }
 
-    private boolean wasPressed(int key) {
+    public boolean wasPressed(int key) {
         return pressedKeys.remove(key);
     }
 
+    public void clearPressedKeys() {
+        pressedKeys.clear();
+    }
 
 }

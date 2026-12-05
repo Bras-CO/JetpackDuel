@@ -1,10 +1,29 @@
 package com.grupodosfixes.jetpackduel.states;
 
+import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
+import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.Game;
+import com.grupodosfixes.jetpackduel.input.GameKeyboard;
+import com.grupodosfixes.jetpackduel.types.GameMode;
 
 public class MenuState implements State{
 
+    private static final String BACKGROUND_PATH = "images/menu/new_menu_screen.png";
+    private static final String ARROW_PATH = "images/menu/selection_arrow.png";
+
+    private static final int ARROW_X = 339;
+    private static final int[] ARROW_Y = {296, 371, 445, 520, 597};
+
+    private static final int NORMAL = 0;
+    private static final int ENDLESS = 1;
+    private static final int SOUND = 2;
+    private static final int CONTROLS = 3;
+    private static final int CREDITS = 4;
+
     private final Game game;
+    private Picture background;
+    private Picture arrow;
+    private int selected = NORMAL;
 
     public MenuState(Game game) {
         this.game = game;
@@ -12,16 +31,64 @@ public class MenuState implements State{
 
     @Override
     public void enter() {
+        background = new Picture(0, 0, BACKGROUND_PATH);
+        background.draw();
 
+        arrow = new Picture(ARROW_X, ARROW_Y[selected], ARROW_PATH);
+        arrow.draw();
+
+        game.getSound().playMusicOnce("menu_soundtrack");
+
+        game.getKeyboard().clearPressedKeys();
     }
 
     @Override
     public State update() {
+        GameKeyboard keyboard = game.getKeyboard();
+
+        if (keyboard.wasPressed(KeyboardEvent.KEY_UP)) {
+            moveArrow(-1);
+        }
+        if (keyboard.wasPressed(KeyboardEvent.KEY_DOWN)) {
+            moveArrow(1);
+        }
+
+        if (keyboard.wasPressed(KeyboardEvent.KEY_ENTER)) {
+            game.getSound().playEffect("menu_click_sound");
+
+            switch (selected) {
+                case NORMAL:
+                    return new PlayingState(game, GameMode.NORMAL);
+                case ENDLESS:
+                    return new PlayingState(game, GameMode.ENDLESS);
+                case SOUND:
+                case CONTROLS:
+                case CREDITS:
+
+                    return this;
+            }
+        }
+
         return this;
     }
 
     @Override
     public void exit() {
+        background.delete();
+        arrow.delete();
+    }
 
+    private void moveArrow(int direction) {
+        int previous = selected;
+
+        selected += direction;
+        if (selected < 0) {
+            selected = ARROW_Y.length - 1;
+        } else if (selected >= ARROW_Y.length) {
+            selected = 0;
+        }
+
+        arrow.translate(0, ARROW_Y[selected] - ARROW_Y[previous]);
+        game.getSound().playEffect("menu_click_sound");
     }
 }
