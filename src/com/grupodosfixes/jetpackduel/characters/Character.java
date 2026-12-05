@@ -20,6 +20,8 @@ public abstract class Character implements Collidable, Deletable {
     protected int maxHp = BASE_HP;
     protected double speed;
     private Picture sprite;
+    private Picture onFireOverlay;
+    private boolean onFireOverlayVisible;
     private int spriteX;
     private int spriteY;
     private LinkedList<StatusEffect> effects = new LinkedList<>();
@@ -36,11 +38,18 @@ public abstract class Character implements Collidable, Deletable {
         sprite.draw();
         spriteX = sprite.getX();
         spriteY = sprite.getY();
+
+        onFireOverlay = new Picture(x, y, "images/status_effects/on_fire.png");
     }
 
     @Override
     public void delete() {
         sprite.delete();
+
+        if (onFireOverlayVisible) {
+            onFireOverlay.delete();
+            onFireOverlayVisible = false;
+        }
     }
 
     protected void setMaxHp(int maxHp) {
@@ -97,10 +106,24 @@ public abstract class Character implements Collidable, Deletable {
                 iterator.remove();
             }
         }
+
+        boolean onFire = hasEffect(EffectType.ON_FIRE);
+
+        if (onFire && !onFireOverlayVisible) {
+            onFireOverlay.draw();
+            onFireOverlayVisible = true;
+        } else if (!onFire && onFireOverlayVisible) {
+            onFireOverlay.delete();
+            onFireOverlayVisible = false;
+        }
     }
 
     public void updateSpritePosition() {
-        sprite.translate(x - spriteX, y - spriteY);
+        int deltaX = x - spriteX;
+        int deltaY = y - spriteY;
+
+        sprite.translate(deltaX, deltaY);
+        onFireOverlay.translate(deltaX, deltaY);
         spriteX = x;
         spriteY = y;
     }

@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel.characters;
 
+import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
@@ -18,10 +19,55 @@ public class Player extends Character {
     private static final int CEILING = 0;
     private final int floor;
 
+    private Picture shockedOverlay;
+    private boolean shockedOverlayVisible;
+    private int shockedOverlayX;
+    private int shockedOverlayY;
+
+    private Picture empoweredOverlay;
+    private boolean empoweredOverlayVisible;
+    private int empoweredOverlayX;
+    private int empoweredOverlayY;
+
+    private Picture slowedOverlay;
+    private boolean slowedOverlayVisible;
+    private int slowedOverlayX;
+    private int slowedOverlayY;
+
+    private Picture immobilizedOverlay;
+    private boolean immobilizedOverlayVisible;
+    private int immobilizedOverlayX;
+    private int immobilizedOverlayY;
+
+    private Picture shieldedOverlay;
+    private boolean shieldedOverlayVisible;
+    private int shieldedOverlayX;
+    private int shieldedOverlayY;
+
     public Player(int x, int y, int width, int height, int speed, int arenaHeight) {
         super(x, y, width, height, speed, "images/characters/player.png");
         this.posY = y;
         this.floor = Math.min(arenaHeight - height, GameConfig.FLOOR_Y);
+
+        this.shockedOverlay = new Picture(x, y, "images/status_effects/shocked.png");
+        this.shockedOverlayX = x;
+        this.shockedOverlayY = y;
+
+        this.empoweredOverlay = new Picture(x, y, "images/status_effects/empowered.png");
+        this.empoweredOverlayX = x;
+        this.empoweredOverlayY = y;
+
+        this.slowedOverlay = new Picture(x, y, "images/status_effects/slowed.png");
+        this.slowedOverlayX = x;
+        this.slowedOverlayY = y;
+
+        this.immobilizedOverlay = new Picture(x, y, "images/status_effects/immobilized.png");
+        this.immobilizedOverlayX = x;
+        this.immobilizedOverlayY = y;
+
+        this.shieldedOverlay = new Picture(x, y, "images/status_effects/shielded.png");
+        this.shieldedOverlayX = x;
+        this.shieldedOverlayY = y;
     }
 
     //method for going up or down
@@ -59,4 +105,104 @@ public class Player extends Character {
         updateSpritePosition();
     }
 
+    @Override
+    public void updateEffects() {
+        super.updateEffects();
+
+        boolean shocked = hasEffect(EffectType.SHOCKED);
+        if (shocked && !shockedOverlayVisible) {
+            shockedOverlay.draw();
+            shockedOverlayVisible = true;
+        } else if (!shocked && shockedOverlayVisible) {
+            shockedOverlay.delete();
+            shockedOverlayVisible = false;
+        }
+
+        boolean empowered = hasEffect(EffectType.EMPOWERED);
+        if (empowered && !empoweredOverlayVisible) {
+            empoweredOverlay.draw();
+            empoweredOverlayVisible = true;
+        } else if (!empowered && empoweredOverlayVisible) {
+            empoweredOverlay.delete();
+            empoweredOverlayVisible = false;
+        }
+
+        boolean slowed = hasEffect(EffectType.SLOWED);
+        if (slowed && !slowedOverlayVisible) {
+            slowedOverlay.draw();
+            slowedOverlayVisible = true;
+        } else if (!slowed && slowedOverlayVisible) {
+            slowedOverlay.delete();
+            slowedOverlayVisible = false;
+        }
+
+        boolean immobilized = hasEffect(EffectType.IMMOBILIZED);
+        if (immobilized && !immobilizedOverlayVisible) {
+            immobilizedOverlay.draw();
+            immobilizedOverlayVisible = true;
+        } else if (!immobilized && immobilizedOverlayVisible) {
+            immobilizedOverlay.delete();
+            immobilizedOverlayVisible = false;
+        }
+
+        boolean shielded = hasEffect(EffectType.SHIELDED);
+        if (shielded && !shieldedOverlayVisible) {
+            shieldedOverlay.draw();
+            shieldedOverlayVisible = true;
+        } else if (!shielded && shieldedOverlayVisible) {
+            shieldedOverlay.delete();
+            shieldedOverlayVisible = false;
+        }
+    }
+
+    @Override
+    public void updateSpritePosition() {
+        super.updateSpritePosition();
+
+        shockedOverlay.translate(x - shockedOverlayX, y - shockedOverlayY);
+        shockedOverlayX = x;
+        shockedOverlayY = y;
+
+        empoweredOverlay.translate(x - empoweredOverlayX, y - empoweredOverlayY);
+        empoweredOverlayX = x;
+        empoweredOverlayY = y;
+
+        slowedOverlay.translate(x - slowedOverlayX, y - slowedOverlayY);
+        slowedOverlayX = x;
+        slowedOverlayY = y;
+
+        immobilizedOverlay.translate(x - immobilizedOverlayX, y - immobilizedOverlayY);
+        immobilizedOverlayX = x;
+        immobilizedOverlayY = y;
+
+        shieldedOverlay.translate(x - shieldedOverlayX, y - shieldedOverlayY);
+        shieldedOverlayX = x;
+        shieldedOverlayY = y;
+    }
+
+    @Override
+    public void delete() {
+        super.delete();
+
+        if (shockedOverlayVisible) {
+            shockedOverlay.delete();
+            shockedOverlayVisible = false;
+        }
+        if (empoweredOverlayVisible) {
+            empoweredOverlay.delete();
+            empoweredOverlayVisible = false;
+        }
+        if (slowedOverlayVisible) {
+            slowedOverlay.delete();
+            slowedOverlayVisible = false;
+        }
+        if (immobilizedOverlayVisible) {
+            immobilizedOverlay.delete();
+            immobilizedOverlayVisible = false;
+        }
+        if (shieldedOverlayVisible) {
+            shieldedOverlay.delete();
+            shieldedOverlayVisible = false;
+        }
+    }
 }
