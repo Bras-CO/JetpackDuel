@@ -80,7 +80,7 @@ public class PlayingState implements State{
 
         arena = new Arena();
 
-        hud = new HUD();
+        hud = new HUD(mode == GameMode.ENDLESS);
         hud.updateScore(score.getKills(), score.getRound());
 
         player = new Player(PLAYER_X, arena.getHeight() / 2 - PLAYER_HEIGHT / 2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
@@ -129,7 +129,7 @@ public class PlayingState implements State{
         updatePowerUps();
 
         if (player.isDead()) {
-            return new GameOverState(game);
+            return new GameOverState(game, mode);
         }
 
         if (opponent.isDead()) {

@@ -7,6 +7,7 @@ import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.Game;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.ScoreManager;
+import com.grupodosfixes.jetpackduel.types.GameMode;
 
 public class GameOverState implements State{
 
@@ -15,11 +16,13 @@ public class GameOverState implements State{
     private static final int HIGH_SCORE_TEXT_Y = 520;
     private static final int GAME_OVER_TEXT_Y = 630;
     private final Game game;
+    private final GameMode mode;
     private Picture background;
     private Text message;
 
-    public GameOverState(Game game) {
+    public GameOverState(Game game, GameMode mode) {
         this.game = game;
+        this.mode = mode;
     }
 
     @Override
@@ -27,21 +30,26 @@ public class GameOverState implements State{
         game.getKeyboard().clearPressedKeys();
         ScoreManager score = game.getScore();
 
-        boolean newHighScore = score.isNewHighScore();
-        score.updateHighScore();
+        boolean endlessMode = mode == GameMode.ENDLESS;
+        boolean newHighScore = endlessMode && score.isNewHighScore();
+        if (endlessMode) {
+            score.updateHighScore();
+        }
 
         String path = newHighScore ? HIGH_SCORE_PATH : GAME_OVER_PATH;
         background = new Picture(0, 0, path);
         background.draw();
 
-        String text = "You have defeated " + score.getKills()
-                + " enemies and made it to round " + score.getRound() + "!";
-        int textY = newHighScore ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
-        message = new Text(0 , textY, text);
-        message.translate((GameConfig.SCREEN_WIDTH - message.getWidth()) / 2.0, 0);
-        message.setColor(Color.WHITE);
-        message.grow(message.getWidth() / 2.0, 10);
-        message.draw();
+        if (endlessMode) {
+            String text = "You have defeated " + score.getKills()
+                    + " enemies and made it to round " + score.getRound() + "!";
+            int textY = newHighScore ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
+            message = new Text(0, textY, text);
+            message.translate((GameConfig.SCREEN_WIDTH - message.getWidth()) / 2.0, 0);
+            message.setColor(Color.WHITE);
+            message.grow(message.getWidth() / 2.0, 10);
+            message.draw();
+        }
 
         game.getSound().playMusicOnce("game_over_sad_face");
     }
@@ -58,6 +66,8 @@ public class GameOverState implements State{
     @Override
     public void exit() {
         background.delete();
-        message.delete();
+        if (message != null) {
+            message.delete();
+        }
     }
 }
