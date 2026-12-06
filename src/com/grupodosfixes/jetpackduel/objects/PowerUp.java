@@ -43,19 +43,17 @@ public class PowerUp implements Collidable{
         sprite.delete();
     }
 
-    public void apply(Player player, Opponent opponent) {
+    public void apply(Player player) {
         if (type.getHeal() > 0) {
             player.heal(type.getHeal());
         }
-        if (type.getDamage() > 0) {
-            opponent.takeDamage(type.getDamage());
-        }
         switch (type) {
             case ARMOR:
+                player.clearNegativeEffects();
                 player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
                 break;
             case FLAME:
-                opponent.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                player.giveFireBullets(type.getEffectSeconds());
                 break;
             case LIGHTNING_STRIKE:
                 player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));

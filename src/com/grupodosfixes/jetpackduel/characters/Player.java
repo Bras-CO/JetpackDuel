@@ -2,6 +2,7 @@ package com.grupodosfixes.jetpackduel.characters;
 
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.GameConfig;
+import com.grupodosfixes.jetpackduel.types.BulletType;
 import com.grupodosfixes.jetpackduel.types.EffectType;
 
 public class Player extends Character {
@@ -15,6 +16,10 @@ public class Player extends Character {
     private static final float GRAVITY =  0.8f; //positive for how fast player accelerates DOWNWARDS
     private static final float MAX_UP_SPEED = -7f; //negative for max speed going UP
     private static final float MAX_DOWN_SPEED = 7f; //positive for max speed going DOWN
+
+    private BulletType bulletType = BulletType.NORMAL;
+    private int fireBulletTicks = 0;
+    private static final float HASTE_MULTIPLIER = 1.5f;
 
     private static final int CEILING = 0;
     private final int floor;
@@ -75,29 +80,38 @@ public class Player extends Character {
         this.goingUp = goingUp;
     }
 
+    public BulletType getBulletType() {
+        return bulletType;
+    }
+
+    public void giveFireBullets(int seconds) {
+        bulletType = BulletType.FIRE;
+        fireBulletTicks = seconds * GameConfig.TICKS_PER_SECOND;
+    }
+
     //method for updating how much the player is going UP or DOWN
     @Override
     public void update() {
+        if (fireBulletTicks > 0 && --fireBulletTicks == 0) {
+            bulletType = BulletType.NORMAL;
+        }
+
         if (hasEffect(EffectType.SHOCKED)) {
             return;
         }
 
-        float movementMultiplier = 1.0f;
-
-        if (hasEffect(EffectType.SLOWED)|| hasEffect(EffectType.IMMOBILIZED)) {
-            movementMultiplier *= 0.5; // Reduce speed by 50% if slowed
+        float multiplier = 1f;
+        if (hasEffect(EffectType.SLOWED) || hasEffect(EffectType.IMMOBILIZED)) {
+            multiplier *= 0.5f;
+        }
+        if (hasEffect(EffectType.HASTE)) {
+            multiplier *= HASTE_MULTIPLIER;
         }
 
-        if (hasEffect(EffectType.EMPOWERED)) {
-            movementMultiplier *= 1.5; // Increase speed by 50% if empowered
-        }
+        velocityY += (goingUp ? FLY_POWER : GRAVITY) * multiplier; //check if player is going up or down, apply fly power or gravity force respectively
+        velocityY = Math.max(MAX_UP_SPEED * multiplier, Math.min(MAX_DOWN_SPEED * multiplier, velocityY)); //make sure the speed does not exceed max velocity
+        posY += velocityY;
 
-        velocityY += goingUp ? FLY_POWER : GRAVITY; //check if player is going up or down, apply fly power or gravity force respectively
-        velocityY = Math.max(MAX_UP_SPEED, Math.min(MAX_DOWN_SPEED, velocityY)); //make sure the speed does not exceed max velocity
-
-        posY += velocityY * movementMultiplier;
-
-        //Collision with canvas
         if (posY < CEILING) { posY = CEILING; velocityY = 0; }
         else if (posY > floor) { posY = floor; velocityY = 0; }
 
@@ -118,7 +132,7 @@ public class Player extends Character {
             shockedOverlayVisible = false;
         }
 
-        boolean empowered = hasEffect(EffectType.EMPOWERED);
+        boolean empowered = hasEffect(EffectType.HASTE);
         if (empowered && !empoweredOverlayVisible) {
             empoweredOverlay.draw();
             empoweredOverlayVisible = true;
