@@ -8,7 +8,7 @@ import com.grupodosfixes.jetpackduel.types.ProjectileType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LightningBeam implements Collidable {
+public class LightningBeam implements Collidable, Deletable {
 
     private static final int TICKS_PER_STEP = 3; // higher = slower growth and shrink
 
@@ -111,5 +111,13 @@ public class LightningBeam implements Collidable {
     @Override
     public int getHeight() {
         return segmentHeight;
+    }
+
+    @Override
+    public void delete() {
+        for (Rectangle segment : segments) {
+            segment.delete();
+        }
+        segments.clear();
     }
 }
