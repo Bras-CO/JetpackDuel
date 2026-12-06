@@ -20,7 +20,6 @@ public class CreditsState implements State, MouseHandler {
     private static final int LEFT_X = 722;
     private static final int RIGHT_X = 947;
     private static final int HALF_HEIGHT_HANDLE = 18;
-    private static final int JOEL_TOP_Y = 375 - HALF_HEIGHT_HANDLE;
     private static final int[] MIDDLE_Y = {375, 450, 520, 593};
     private static final String[] URLS = {"https://github.com/Bras-CO", "https://github.com/margaridalerias", "https://github.com/DravenDary", "https://github.com/Dredre2"};
 
