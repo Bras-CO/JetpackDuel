@@ -62,6 +62,7 @@ public class MenuState implements State{
                 case ENDLESS:
                     return new PlayingState(game, GameMode.ENDLESS);
                 case SOUND:
+                    return new SoundSettingsState(game);
                 case CONTROLS:
                 case CREDITS:
                     return new CreditsState(game);
