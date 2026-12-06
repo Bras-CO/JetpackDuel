@@ -11,9 +11,7 @@ import com.grupodosfixes.jetpackduel.effects.StatusEffect;
 import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.*;
-import com.grupodosfixes.jetpackduel.types.GameMode;
-import com.grupodosfixes.jetpackduel.types.PowerType;
-import com.grupodosfixes.jetpackduel.types.ProjectileType;
+import com.grupodosfixes.jetpackduel.types.*;
 import com.grupodosfixes.jetpackduel.ui.Arena;
 import com.grupodosfixes.jetpackduel.ui.HUD;
 import com.grupodosfixes.jetpackduel.ui.SoundManager;
@@ -35,7 +33,6 @@ public class PlayingState implements State{
 
     private static final int MIN_PROJECTILE_DELAY_TICKS = 25;
     private static final int MAX_PROJECTILE_DELAY_TICKS = 75;
-    private static final int BULLET_DAMAGE = 2;
 
     private static final int POWER_UP_SPAWN_TICKS = 300;
     private static final int POWER_UP_LIFETIME = 300;
@@ -249,12 +246,12 @@ public class PlayingState implements State{
             int projectileCenterY = opponent.getY() + opponent.getHeight() / 2;
             ProjectileType projectileType = ProjectileType.randomProjectile();
 
+            double speedMultiplier = opponentFactory.getCurrentProjectileSpeedMultiplier();
+
             if (projectileType == ProjectileType.LIGHTNING) {
-                double speedMultiplier = opponentFactory.getCurrentProjectileSpeedMultiplier();
                 beams.add(new LightningBeam(projectileCenterX, projectileCenterY, projectileType, speedMultiplier));
             } else {
-                double projectileSpeed = projectileType.getSpeed() * opponentFactory.getCurrentProjectileSpeedMultiplier();
-                projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, projectileSpeed));
+                projectiles.add(new Projectile(projectileCenterX, projectileCenterY, projectileType, speedMultiplier));
             }
             ticksUntilProjectile = randomProjectileDelay();
         }
@@ -277,14 +274,14 @@ public class PlayingState implements State{
             }
 
             if (!beam.hasHit() && CollisionDetector.collides(beam, player)) {
-                beam.markHit();
                 ProjectileType type = beam.getType();
+                if (!player.hasEffect(EffectType.SHIELDED)) {
+                    beam.markHit();
+                    player.takeDamage(type.getDamage());
+                    player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                    hud.updatePlayerHP(player.getHp());
+                }
                 sound.playEffect(type.getHitSound());
-                sound.playEffect("player_hit");
-
-                player.takeDamage(type.getDamage());
-                player.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
-                hud.updatePlayerHP(player.getHp());
             }
         }
     }
@@ -293,12 +290,16 @@ public class PlayingState implements State{
         bullets.update();
 
         for (Bullet bullet : bullets.getBullets()) {
-            if(hitDestructibleProjectile(bullet)){
+            if (hitDestructibleProjectile(bullet)) {
                 continue;
             }
             if (CollisionDetector.collides(bullet, opponent)) {
+                BulletType type = bullet.getType();
                 sound.playEffect("enemy_hit");
-                opponent.takeDamage(BULLET_DAMAGE);
+                opponent.takeDamage(type.getDamage());
+                if (type.hasEffect()) {
+                    opponent.applyEffect(new StatusEffect(type.getEffect(), type.getEffectSeconds()));
+                }
                 hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
                 bullets.removeBullet(bullet);
             }
@@ -315,7 +316,7 @@ public class PlayingState implements State{
                 continue;
             }
 
-            projectile.takeDamage(BULLET_DAMAGE);
+            projectile.takeDamage(bullet.getType().getDamage());
             sound.playEffect("rock_hit");
             bullets.removeBullet(bullet);
 
@@ -338,7 +339,7 @@ public class PlayingState implements State{
 
             if (CollisionDetector.collides(powerUp, player)) {
                 sound.playEffect(powerUp.getType().getSound());
-                powerUp.apply(player, opponent);
+                powerUp.apply(player);
                 hud.updatePlayerHP(player.getHp());
                 hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
                 powerUp.delete();

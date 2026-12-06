@@ -61,6 +61,9 @@ public abstract class Character implements Collidable, Deletable {
     }
 
     public void takeDamage(int amount) {
+        if (hasEffect(EffectType.SHIELDED)) {
+            return;
+        }
         if (amount < 0) {
             throw new IllegalArgumentException("Damage amount cannot be negative");
         }
@@ -85,6 +88,9 @@ public abstract class Character implements Collidable, Deletable {
     }
 
     public void applyEffect(StatusEffect effect) {
+        if(hasEffect(EffectType.SHIELDED) && effect.getEffect().isNegative()){
+            return;
+        }
         effects.removeIf(activeEffect ->
                 activeEffect.getEffect() == effect.getEffect());
         effects.add(effect);
@@ -135,6 +141,10 @@ public abstract class Character implements Collidable, Deletable {
             }
         }
         return false;
+    }
+
+    public void clearNegativeEffects() {
+        effects.removeIf(e -> e.getEffect().isNegative());
     }
 
     public abstract void update();

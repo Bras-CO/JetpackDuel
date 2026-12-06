@@ -19,12 +19,12 @@ public class Projectile implements Collidable {
     private int health;
 
     public Projectile(int centerX, int centerY, ProjectileType type) {
-        this(centerX, centerY, type, type.getSpeed());
+        this(centerX, centerY, type, 1.0); // no multiplier = normal speed
     }
 
-    public Projectile(int centerX, int centerY, ProjectileType type, double speed) {
+    public Projectile(int centerX, int centerY, ProjectileType type, double speedMultiplier) {
         this.type = type;
-        this.speed = speed;
+        this.speed = type.getSpeed() * speedMultiplier;
         this.width = type.getWidth();
         this.height = type.getHeight();
         this.x = centerX - width / 2;

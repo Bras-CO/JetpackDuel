@@ -18,7 +18,7 @@ public class BulletManager {
         // spawn at the player's front, vertically centered
         int startX = player.getX() + player.getWidth();
         int startY = player.getY() + player.getHeight() / 2 - 3;
-        bullets.add(new Bullet(startX, startY));
+        bullets.add(new Bullet(startX, startY, player.getBulletType()));
     }
 
     public void update() {
