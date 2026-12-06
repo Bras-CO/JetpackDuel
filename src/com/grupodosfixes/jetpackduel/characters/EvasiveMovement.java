@@ -8,6 +8,10 @@ public class EvasiveMovement implements MovementStrategy {
     private double positionY;
     private double targetY;
     private boolean initialized;
+    private static final int DECISION_TICKS = 60;
+    private static final double EVADE_CHANCE = 0.8;
+    private int ticksUntilDecision = 0;
+    private boolean evading = false;
 
     public EvasiveMovement(Player player, int minY, int maxY) {
         if (minY > maxY) {
@@ -18,14 +22,7 @@ public class EvasiveMovement implements MovementStrategy {
         this.maxY = maxY;
     }
 
-    @Override
-    public void move(Opponent opponent) {
-        if (!initialized) {
-            positionY = opponent.getY();
-            targetY = Math.abs(positionY - minY) <= Math.abs(positionY - maxY) ? minY : maxY;
-            initialized = true;
-        }
-
+    private void chooseEvasiveTarget(Opponent opponent) {
         double playerCenterY = player.getY() + player.getHeight() / 2.0;
         double opponentHalfHeight = opponent.getHeight() / 2.0;
 
@@ -36,6 +33,30 @@ public class EvasiveMovement implements MovementStrategy {
             targetY = minY;
         } else if (distanceAtMin < distanceAtMax) {
             targetY = maxY;
+        }
+    }
+
+    @Override
+    public void move(Opponent opponent) {
+        if (!initialized) {
+            positionY = opponent.getY();
+            targetY = Math.abs(positionY - minY) <= Math.abs(positionY - maxY) ? minY : maxY;
+            initialized = true;
+        }
+
+        ticksUntilDecision--;
+        if (ticksUntilDecision <= 0) {
+            ticksUntilDecision = DECISION_TICKS;
+            if (Math.random() < EVADE_CHANCE) {
+                evading = true;
+            }
+            else  {
+                evading = false;
+                targetY = Math.random() * (maxY - minY);
+            }
+        }
+        if (evading) {
+            chooseEvasiveTarget(opponent);
         }
 
         double distanceToTarget = targetY - positionY;
