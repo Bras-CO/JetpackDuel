@@ -13,7 +13,7 @@ public class Opponent extends Character {
     }
 
     public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp, MovementStrategy movementStrategy) {
-        super(x, y, width, height, speed, "images/characters/opponent.png");
+        super(x, y, width, height, speed, "images/characters/opponent1.png");
 
         if (speed <= 0) {
             throw new IllegalArgumentException("Speed must be positive");
@@ -31,4 +31,6 @@ public class Opponent extends Character {
     public void update() {
         movementStrategy.move(this);
     }
+
+
 }

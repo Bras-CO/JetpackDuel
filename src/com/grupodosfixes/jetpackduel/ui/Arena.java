@@ -1,62 +1,47 @@
 package com.grupodosfixes.jetpackduel.ui;
 
-import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.objects.Collidable;
-import com.grupodosfixes.jetpackduel.objects.Deletable;
 
-public class Arena implements Deletable {
+public class Arena {
 
     private static final String BACKGROUND_PATH = "images/backgrounds/arena_background_smallscreen.png";
-    private static final int SCROLL_SPEED = 2; // px per frame
+    private static final String FOREGROUND_PATH = "images/backgrounds/arena_foreground.png";
+    private static final double BACKGROUND_SPEED = 2;
+    private static final double FOREGROUND_SPEED = 5;
 
-    //storing 2 copies of the background
-    private final Picture background1;
-    private final Picture background2;
-    private final int width;
-    private int x1;
-    private int x2;
+    private final ScrollingLayer background;
+    private ScrollingLayer foreground; // created later, in addForeground()
 
     public Arena() {
-        background1 = new Picture(0, 0, BACKGROUND_PATH);
-        width = background1.getWidth();
-        background2 = new Picture(width, 0, BACKGROUND_PATH);
-
-        x1 = 0;
-        x2 = width;
-
-        background1.draw();
-        background2.draw();
+        background = new ScrollingLayer(BACKGROUND_PATH, BACKGROUND_SPEED);
     }
 
-    public void update() {
-        background1.translate(-SCROLL_SPEED, 0);
-        background2.translate(-SCROLL_SPEED, 0);
-        x1 -= SCROLL_SPEED;
-        x2 -= SCROLL_SPEED;
-
-        // once an image is fully off the left edge, put it behind the other one
-        if (x1 <= -width) {
-            background1.translate(2 * width, 0);
-            x1 += 2 * width;
-        }
-        if (x2 <= -width) {
-            background2.translate(2 * width, 0);
-            x2 += 2 * width;
-        }
+    public void addForeground() {
+        foreground = new ScrollingLayer(FOREGROUND_PATH, FOREGROUND_SPEED);
     }
 
-    public int getHeight() {
-        return background1.getHeight();
+    public void updateBackground() {
+        background.update();
     }
 
-    public int getWidth() {
-        return background1.getWidth();
+    public void updateForeground() {
+        foreground.update();
+        foreground.bringToFront();
     }
 
-    @Override
+    public int getHeight() { return background.getHeight(); }
+    public int getWidth() { return background.getWidth(); }
+
+    public boolean isOutOfBounds(Collidable c) {
+        return c.getX() < 0 || c.getY() < 0
+                || c.getX() + c.getWidth() > getWidth()
+                || c.getY() + c.getHeight() > getHeight();
+    }
+
     public void delete() {
-        background1.delete();
-        background2.delete();
-
+        background.delete();
+        if (foreground != null) {
+            foreground.delete();
+        }
     }
 }

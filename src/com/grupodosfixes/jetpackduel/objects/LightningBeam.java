@@ -22,8 +22,7 @@ public class LightningBeam implements Collidable, Deletable {
     private double tickCounter = 0;
 
     // index 0 is the rightmost segment, the last one is the leftmost
-    //private final List<Picture> segments = new ArrayList<>();
-    private final List<Rectangle> segments = new ArrayList<>();
+    private final List<Picture> segments = new ArrayList<>();
     private int leftX;
     private boolean shrinking = false;
     private boolean hasHit = false;
@@ -55,11 +54,9 @@ public class LightningBeam implements Collidable, Deletable {
     private void addLeftSegment() {
         leftX -= segmentWidth;
 
-        Rectangle segment = new Rectangle(leftX, y, segmentWidth, segmentHeight);
-        segment.setColor(Color.YELLOW);
-        segment.fill();
-        //Picture segment = new Picture(leftX, y, type.getImagePath());
-        //segment.draw();
+        Picture segment = new Picture(leftX, y, type.getImagePath());
+        segment.translate(0, (segmentHeight - segment.getHeight()) / 2.0);
+        segment.draw();
         segments.add(segment);
 
         // once the newest segment touches the left edge of the canvas, start shrinking
@@ -72,8 +69,7 @@ public class LightningBeam implements Collidable, Deletable {
         if (segments.isEmpty()) {
             return;
         }
-        //Picture segment = segments.remove(0);
-        Rectangle segment = segments.remove(0);
+        Picture segment = segments.remove(0);
         segment.delete();
     }
 
@@ -115,7 +111,7 @@ public class LightningBeam implements Collidable, Deletable {
 
     @Override
     public void delete() {
-        for (Rectangle segment : segments) {
+        for (Picture segment : segments) {
             segment.delete();
         }
         segments.clear();

@@ -1,26 +1,19 @@
 package com.grupodosfixes.jetpackduel.objects;
 
-import com.codeforall.online.simplegraphics.graphics.Color;
-import com.codeforall.online.simplegraphics.graphics.Rectangle;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.types.ProjectileType;
 
 public class Projectile implements Collidable {
 
     private final ProjectileType type;
-    //private final Picture sprite;
-    private final Rectangle sprite;
+    private final Picture sprite;
     private int x;
-    private int y;
+    private final int y;
     private final int width;
     private final int height;
-    private double speed;
+    private final double speed;
     private double preciseX;
     private int health;
-
-    public Projectile(int centerX, int centerY, ProjectileType type) {
-        this(centerX, centerY, type, 1.0); // no multiplier = normal speed
-    }
 
     public Projectile(int centerX, int centerY, ProjectileType type, double speedMultiplier) {
         this.type = type;
@@ -32,19 +25,11 @@ public class Projectile implements Collidable {
         this.preciseX = x;
         this.health = type.getMaxHealth();
 
-        //this.sprite = new Picture(x, y, type.getImagePath());
-        this.sprite = new Rectangle(x, y, width, height);
-        if(this.type == ProjectileType.FLAME){
-            sprite.setColor(Color.RED);
-        } else if(this.type == ProjectileType.BOULDER){
-            sprite.setColor(Color.ORANGE);
-        } else if(this.type == ProjectileType.ICE_BALL){
-            sprite.setColor(Color.BLUE);
-        }
-        sprite.fill();
+        // draw the image centered on the hitbox
+        sprite = new Picture(x, y, type.getImagePath());
+        sprite.translate((width - sprite.getWidth()) / 2.0, (height - sprite.getHeight()) / 2.0);
+        sprite.draw();
     }
-
-
 
     public void update() {
         int previousX = x;
