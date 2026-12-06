@@ -50,8 +50,12 @@ public class GameOverState implements State{
             message.grow(message.getWidth() / 2.0, 10);
             message.draw();
         }
-
-        game.getSound().playMusicOnce("victory");
+        if (newHighScore) {
+            game.getSound().playMusicOnce("victory");
+        }
+        else {
+            game.getSound().playMusicOnce("game_over_sad_face");
+        }
     }
 
     @Override
