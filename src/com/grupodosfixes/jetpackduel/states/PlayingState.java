@@ -99,7 +99,7 @@ public class PlayingState implements State{
         ticks = 0;
         ticksUntilProjectile = 0;
 
-        sound.playMusic("game_soundtrack_2", 0);
+        sound.playMusic("game_soundtrack_2", 54);
     }
 
     @Override
