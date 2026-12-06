@@ -89,7 +89,7 @@ public class PlayingState implements State{
         int opponentY = arena.getHeight() - OPPONENT_HEIGHT - 100;
         int opponentMaxY = Math.min(arena.getHeight() - OPPONENT_HEIGHT, GameConfig.FLOOR_Y);
         opponentFactory = new OpponentFactory(opponentX, opponentY, OPPONENT_WIDTH, OPPONENT_HEIGHT,
-                OPPONENT_SPEED, 0, opponentMaxY);
+                OPPONENT_SPEED, 0, opponentMaxY, mode, player);
         opponent = opponentFactory.createNextOpponent();
 
         bullets = new BulletManager(arena.getWidth());
