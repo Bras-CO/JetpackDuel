@@ -51,7 +51,7 @@ public class GameOverState implements State{
             message.draw();
         }
 
-        game.getSound().playMusicOnce("game_over_sad_face");
+        game.getSound().playMusicOnce("victory");
     }
 
     @Override

@@ -92,6 +92,6 @@ public class MenuState implements State{
         }
 
         arrow.translate(0, ARROW_Y[selected] - ARROW_Y[previous]);
-        game.getSound().playEffect("menu_click_sound");
+        game.getSound().playEffect("menu_selecting");
     }
 }
