@@ -10,6 +10,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.IOException;
+import java.nio.file.Paths;
 
 public class Game {
     private GameKeyboard keyboard;
@@ -17,6 +19,7 @@ public class Game {
     private ScoreManager score;
     private State currentState;
     private Timer gameTimer;
+    private Leaderboard leaderboard;
 
     public void init() {
         sound = new SoundManager();
@@ -25,7 +28,11 @@ public class Game {
         this.keyboard = new GameKeyboard();
         keyboard.init();
         score = new ScoreManager();
-
+        try {
+            leaderboard = new Leaderboard(Paths.get("highscores.csv"));
+        } catch (IOException exception) {
+            throw new IllegalStateException("Could not load the Endless Mode leaderboard.", exception);
+        }
     }
 
     public void start() {
@@ -64,5 +71,9 @@ public class Game {
 
     public ScoreManager getScore() {
         return score;
+    }
+
+    public Leaderboard getLeaderboard() {
+        return leaderboard;
     }
 }
