@@ -66,6 +66,7 @@ public class MenuState implements State{
                 case SOUND:
                     return new SoundSettingsState(game);
                 case CONTROLS:
+                    return new ControlsState(game);
                 case CREDITS:
                     return new CreditsState(game);
             }
