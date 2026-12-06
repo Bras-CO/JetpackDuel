@@ -132,6 +132,38 @@ public class HUD implements Deletable {
         }
     }
 
+    public void bringToFront() {
+        if (highscore != null) {
+            highscore.delete();
+            highscore.draw();
+        }
+        if (roundsText != null) {
+            roundsText.delete();
+            roundsText.draw();
+        }
+        if (killsText != null) {
+            killsText.delete();
+            killsText.draw();
+        }
+
+        portrait.delete();
+        portrait.draw();
+
+        // the fill must sit under its frame, so redraw it first
+        hpBarFill.delete();
+        hpBarFill.fill();
+        hpBar.delete();
+        hpBar.draw();
+
+        opponentPortrait.delete();
+        opponentPortrait.draw();
+
+        opponentHpBarFill.delete();
+        opponentHpBarFill.fill();
+        opponentHpBar.delete();
+        opponentHpBar.draw();
+    }
+
     @Override
     public void delete() {
         portrait.delete();

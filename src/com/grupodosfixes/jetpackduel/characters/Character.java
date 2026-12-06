@@ -163,7 +163,7 @@ public abstract class Character implements Collidable, Deletable {
 
     @Override
     public int getX() {
-        return x;
+        return x+20;
     }
 
     @Override
@@ -173,7 +173,7 @@ public abstract class Character implements Collidable, Deletable {
 
     @Override
     public int getWidth() {
-        return width;
+        return width-5;
     }
 
     @Override

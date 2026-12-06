@@ -96,6 +96,8 @@ public class PlayingState implements State{
         mouse.init();
         mouse.setEnabled(true);
 
+        hud.bringToFront();
+
         ticks = 0;
         ticksUntilProjectile = 0;
 
@@ -158,6 +160,8 @@ public class PlayingState implements State{
             spawnNextOpponent();
             sound.playEffect("new_opponent_spawn");
         }
+
+        hud.bringToFront();
 
         return this;
 
