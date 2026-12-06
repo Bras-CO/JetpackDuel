@@ -13,13 +13,19 @@ The bot on the other side throws projectiles at you. Dodge them and **shoot back
 Power-ups fly in from the right. Grab them to heal, shield yourself or hit the bot hard.
 The first one to reach **0 HP** loses.
 
+Choose **Normal** for a single duel, or **Endless** to face increasingly stronger opponents and see how many rounds you can survive.
+
 ### Controls
 
 | Action | Key |
 |---|---|
-| Start the game (on the menu) | **Space** |
+| Choose a menu option / start a game | **Up / Down**, then **Enter** |
 | Fly up (hold) | **Space** |
 | Shoot | **Left mouse button** |
+| Pause or resume gameplay | **Escape** |
+| Navigate pause menu / confirmation choices | **Up / Down**, then **Enter** |
+| Cancel the return-to-menu confirmation | **Escape** or select **Cancel** |
+| Adjust sound settings | **Up / Down** to choose, **Left / Right** to adjust |
 | Quit | Close the window |
 
 ---
@@ -36,8 +42,10 @@ The first one to reach **0 HP** loses.
 - **4 power-ups**: ❤️ Heart (heal), 🛡️ Armor, 🔥 Flame and ⚡ Lightning Strike
 - **Status effects** carried by projectiles and power-ups (on fire, shocked, slowed, immobilized, shielded, empowered)
 - **HUD**: portraits and health bars for both fighters. The bars drain proportionally, fighting-game style
-- **Screens**: main menu, Victory and Game Over
-- **Original soundtrack and sound effects**: menu and battle music, victory/defeat tracks, and 12 sound effects
+- **Game modes**: Normal ends after one duel; Endless increases opponent difficulty from round to round
+- **Pause menu**: resume the current match or confirm returning to the main menu
+- **Screens**: main menu, controls, sound settings, credits, pause menu, Victory and Game Over
+- **Original soundtrack and sound effects**: menu and battle music, victory/defeat tracks, and 16 sound effects
 - **AABB collision detection** shared by everything through the `Collidable` interface
 
 ---
@@ -78,10 +86,12 @@ src/com/grupodosfixes/jetpackduel/
 ├── effects/      StatusEffect
 ├── input/        GameKeyboard, GameMouse
 ├── objects/      Bullet, BulletManager, Projectile, PowerUp, Collidable, CollisionDetector
-├── types/        EffectType, GameState, PowerType, ProjectileType
+├── states/       Menu, Playing, Pause menu, Controls, Sound Settings, Credits, Victory, Game Over
+├── types/        EffectType, GameMode, PowerType, ProjectileType
 ├── ui/           Arena, HUD, SoundManager
-├── Game          game loop, states, spawning, collisions
-└── Main          entry point
+├── Game.java     game loop and state transitions
+├── ScoreManager.java
+└── Main.java     entry point
 
 resources/
 ├── images/       backgrounds, characters, hud, power_ups, projectiles

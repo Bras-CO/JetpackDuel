@@ -1,5 +1,6 @@
 package com.grupodosfixes.jetpackduel.states;
 
+import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
 import com.grupodosfixes.jetpackduel.Game;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.ScoreManager;
@@ -43,6 +44,7 @@ public class PlayingState implements State{
 
     private final Game game;
     private final GameMode mode;
+    private PauseMenuOverlay pauseMenu;
 
     private SoundManager sound;
     private GameKeyboard keyboard;
@@ -105,6 +107,22 @@ public class PlayingState implements State{
 
     @Override
     public State update() {
+        if (pauseMenu != null) {
+            PauseMenuOverlay.Action action = pauseMenu.update(keyboard, sound);
+
+            if (action == PauseMenuOverlay.Action.RESUME) {
+                resumeGame();
+            } else if (action == PauseMenuOverlay.Action.RETURN_TO_MAIN_MENU) {
+                return new MenuState(game);
+            }
+            return this;
+        }
+
+        if (keyboard.wasPressed(KeyboardEvent.KEY_ESC)) {
+            pauseGame();
+            return this;
+        }
+
         ticks++;
         arena.update();
         player.setGoingUp(keyboard.isSpaceHeld());
@@ -148,8 +166,28 @@ public class PlayingState implements State{
 
     }
 
+    private void pauseGame() {
+        keyboard.clearPressedKeys();
+        player.setGoingUp(false);
+        sound.stopEffect("jetpack");
+        mouse.setEnabled(false);
+        pauseMenu = new PauseMenuOverlay();
+    }
+
+    private void resumeGame() {
+        pauseMenu.delete();
+        pauseMenu = null;
+        keyboard.clearPressedKeys();
+        mouse.setEnabled(true);
+    }
+
     @Override
     public void exit() {
+        if (pauseMenu != null) {
+            pauseMenu.delete();
+            pauseMenu = null;
+        }
+
         mouse.setEnabled(false);
         sound.stopEffect("jetpack");
 
