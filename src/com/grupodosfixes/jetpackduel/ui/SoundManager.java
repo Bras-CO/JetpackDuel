@@ -93,6 +93,10 @@ public class SoundManager {
         loadEffect("obstacle_throwing");
         loadEffect("player_hit");
         loadEffect("enemy_hit");
+        loadEffect("menu_selecting");
+        loadEffect("new_opponent_spawn");
+        loadEffect("rock_hit");
+        loadEffect("boulder_destroyed");
 
     }
 

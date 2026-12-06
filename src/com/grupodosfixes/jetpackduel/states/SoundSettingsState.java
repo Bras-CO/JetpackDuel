@@ -70,7 +70,7 @@ public class SoundSettingsState implements State{
     @Override
     public State update() {
         if (keyboard.wasPressed(KeyboardEvent.KEY_UP) || keyboard.wasPressed(KeyboardEvent.KEY_DOWN)) {
-            game.getSound().playEffect("menu_click_sound");
+            game.getSound().playEffect("menu_selecting");
             if (selected == SELECT_MUSIC) {
                 selected = SELECT_EFFECTS;
                 arrow.translate(0, ARROW_Y[1] - ARROW_Y[0]);

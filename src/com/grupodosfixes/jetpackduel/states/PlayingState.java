@@ -100,7 +100,7 @@ public class PlayingState implements State{
         ticks = 0;
         ticksUntilProjectile = 0;
 
-        sound.playMusic("game_soundtrack", 82);
+        sound.playMusic("game_soundtrack_2", 0);
     }
 
     @Override
@@ -141,6 +141,7 @@ public class PlayingState implements State{
             score.nextRound();
             hud.updateScore(score.getKills(), score.getRound());
             spawnNextOpponent();
+            sound.playEffect("new_opponent_spawn");
         }
 
         return this;
@@ -275,9 +276,11 @@ public class PlayingState implements State{
             }
 
             projectile.takeDamage(BULLET_DAMAGE);
+            sound.playEffect("rock_hit");
             bullets.removeBullet(bullet);
 
             if (projectile.isDestroyed()) {
+                sound.playEffect("boulder_destroyed");
                 projectile.remove();
                 iterator.remove();
             }
