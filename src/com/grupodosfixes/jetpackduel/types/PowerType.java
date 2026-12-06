@@ -2,7 +2,7 @@ package com.grupodosfixes.jetpackduel.types;
 
 public enum PowerType {
 
-    FLAME( 0, null, 5, "flame_hit_player_opponent"),
+    FLAME( 0, null, 10, "flame_hit_player_opponent"),
     ARMOR( 0, EffectType.SHIELDED, 5, "armor_power_up_player"),
     LIGHTNING_STRIKE(0, EffectType.HASTE, 5, "lightning_opponent"),
     HEART( 25, null, 0, "health_heart");
