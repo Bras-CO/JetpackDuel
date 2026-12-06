@@ -41,6 +41,7 @@ public class GameOverState implements State{
         background.draw();
 
         if (endlessMode) {
+            if (score.getKills() > 0) {
             String text = "You have defeated " + score.getKills()
                     + " enemies and made it to round " + score.getRound() + "!";
             int textY = qualifyingRun ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
@@ -50,6 +51,7 @@ public class GameOverState implements State{
             message.setColor(Color.WHITE);
             message.grow(message.getWidth() / 2.0, 10);
             message.draw();
+            }
         }
 
         if (qualifyingRun) {
