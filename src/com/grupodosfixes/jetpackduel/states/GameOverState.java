@@ -42,8 +42,8 @@ public class GameOverState implements State{
 
         if (endlessMode) {
             if (score.getKills() > 0) {
-            String text = "You have defeated " + score.getKills()
-                    + " enemies and made it to round " + score.getRound() + "!";
+            String text = "Defeated " + score.getKills()
+                    + " enemies. Reached round " + score.getRound() + "!";
             int textY = qualifyingRun ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
 
             message = new Text(0, textY, text);
@@ -56,7 +56,7 @@ public class GameOverState implements State{
 
         if (qualifyingRun) {
             prompt = new Text(0, 620, "Press Enter to enter your initials");
-            prompt.translate((GameConfig.SCREEN_WIDTH - prompt.getWidth()) / 2.0, 0);
+            prompt.translate((GameConfig.SCREEN_WIDTH - prompt.getWidth()) / 4.0, 5);
             prompt.setColor(Color.WHITE);
             prompt.draw();
             game.getSound().playMusicOnce("victory");
