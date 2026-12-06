@@ -13,7 +13,7 @@ public class GameOverState implements State{
 
     private static final String GAME_OVER_PATH = "images/menu/new_game_over.png";
     private static final String HIGH_SCORE_PATH = "images/menu/new_high_score.png";
-    private static final int HIGH_SCORE_TEXT_Y = 520;
+    private static final int HIGH_SCORE_TEXT_Y = 438;
     private static final int GAME_OVER_TEXT_Y = 630;
     private final Game game;
     private final GameMode mode;
@@ -41,6 +41,7 @@ public class GameOverState implements State{
         background.draw();
 
         if (endlessMode) {
+            if (score.getKills() > 0) {
             String text = "You have defeated " + score.getKills()
                     + " enemies and made it to round " + score.getRound() + "!";
             int textY = qualifyingRun ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
@@ -50,6 +51,7 @@ public class GameOverState implements State{
             message.setColor(Color.WHITE);
             message.grow(message.getWidth() / 2.0, 10);
             message.draw();
+            }
         }
 
         if (qualifyingRun) {

@@ -18,9 +18,9 @@ public class HUD implements Deletable {
     private static final int HIGHSCORE_WIDTH = 439;
     private static final int HIGHSCORE_Y = 2;
 
-    private static final int FILL_OFFSET_X = 23;
-    private static final int FILL_OFFSET_Y = 38;
-    private static final int FILL_SIZE_WIDTH = 254;
+    private static final int FILL_OFFSET_X = 24;
+    private static final int FILL_OFFSET_Y = 36;
+    private static final int FILL_SIZE_WIDTH = 252;
     private static final int FILL_SIZE_HEIGHT = 36;
 
 
@@ -33,10 +33,10 @@ public class HUD implements Deletable {
     private int playerFillWidth = FILL_SIZE_WIDTH;
     private int opponentFillWidth = FILL_SIZE_WIDTH;
 
-    private static final int KILLS_X = 563;
-    private static final int KILLS_Y = 59;
+    private static final int KILLS_X = 558;
+    private static final int KILLS_Y = 71;
     private static final int ROUNDS_X = 790;
-    private static final int ROUNDS_Y = 59;
+    private static final int ROUNDS_Y = 71;
 
     private Picture portrait;
     private Picture hpBar;
@@ -57,13 +57,13 @@ public class HUD implements Deletable {
 
             roundsText = new Text(ROUNDS_X, ROUNDS_Y, "1");
             roundsText.draw();
-            roundsText.setColor(Color.YELLOW);
+            roundsText.setColor(Color.WHITE);
             roundsText.grow(8, 18);
             roundsCenterX = roundsText.getX() + roundsText.getWidth() / 2;
 
             killsText = new Text(KILLS_X, KILLS_Y, "0");
             killsText.draw();
-            killsText.setColor(Color.YELLOW);
+            killsText.setColor(Color.WHITE);
             killsText.grow(8, 18);
             killsCenterX = killsText.getX() + killsText.getWidth() / 2;
         }
