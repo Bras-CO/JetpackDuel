@@ -161,6 +161,8 @@ public class PlayingState implements State{
             beam.delete();
         }
 
+        beams.clear();
+
         for (PowerUp powerUp : powerUps) {
             powerUp.delete();
         }

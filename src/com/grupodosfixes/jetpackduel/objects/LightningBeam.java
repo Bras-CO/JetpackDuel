@@ -115,6 +115,9 @@ public class LightningBeam implements Collidable, Deletable {
 
     @Override
     public void delete() {
+        for (Rectangle segment : segments) {
+            segment.delete();
+        }
         segments.clear();
     }
 }
