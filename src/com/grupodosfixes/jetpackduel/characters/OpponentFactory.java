@@ -7,7 +7,7 @@ public class OpponentFactory {
     private static final double HP_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
     private static final double SPEED_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
     private static final double PROJECTILE_SPEED_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
-    private static final int TRACKING_START_LEVEL = 1;
+    private static final int EVASIVE_START_LEVEL = 1;
 
     private final int x;
     private final int y;
@@ -40,7 +40,7 @@ public class OpponentFactory {
         double speed = baseSpeed * Math.pow(1 + SPEED_INCREASE_PER_OPPONENT, level);
         int maxHp = (int) Math.round(Character.BASE_HP * Math.pow(1 + HP_INCREASE_PER_OPPONENT, level));
 
-        MovementStrategy movementStrategy = (mode == GameMode.ENDLESS && level >= TRACKING_START_LEVEL) ? new TrackingMovement(player, minY, maxY) : new RandomMovement(minY, maxY);
+        MovementStrategy movementStrategy = (mode == GameMode.ENDLESS && level >= EVASIVE_START_LEVEL) ? new EvasiveMovement(player, minY, maxY) : new RandomMovement(minY, maxY);
 
         opponentsCreated++;
 

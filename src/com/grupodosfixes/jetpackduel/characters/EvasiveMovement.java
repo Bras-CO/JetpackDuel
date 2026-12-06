@@ -1,6 +1,6 @@
 package com.grupodosfixes.jetpackduel.characters;
 
-public class TrackingMovement implements MovementStrategy {
+public class EvasiveMovement implements MovementStrategy {
 
     private final Player player;
     private final int minY;
@@ -9,7 +9,7 @@ public class TrackingMovement implements MovementStrategy {
     private double targetY;
     private boolean initialized;
 
-    public TrackingMovement(Player player, int minY, int maxY) {
+    public EvasiveMovement(Player player, int minY, int maxY) {
         if (minY > maxY) {
             throw new IllegalArgumentException("minY must not be greater than maxY");
         }
@@ -22,7 +22,7 @@ public class TrackingMovement implements MovementStrategy {
     public void move(Opponent opponent) {
         if (!initialized) {
             positionY = opponent.getY();
-            targetY = positionY;
+            targetY = Math.abs(positionY - minY) <= Math.abs(positionY - maxY) ? minY : maxY;
             initialized = true;
         }
 
