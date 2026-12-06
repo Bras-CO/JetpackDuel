@@ -77,6 +77,9 @@ public class PlayingState implements State{
 
         arena = new Arena();
 
+        hud = new HUD(mode == GameMode.ENDLESS);
+        hud.updateScore(score.getKills(), score.getRound());
+
         player = new Player(PLAYER_X, arena.getHeight() / 2 - PLAYER_HEIGHT / 2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
 
         int opponentX = arena.getWidth() - OPPONENT_WIDTH - 100;
@@ -91,10 +94,6 @@ public class PlayingState implements State{
         mouse.init();
         mouse.setEnabled(true);
 
-        hud = new HUD(mode == GameMode.ENDLESS);
-        hud.updateScore(score.getKills(), score.getRound());
-
-        arena.addForeground();
         hud.bringToFront();
 
         ticks = 0;
@@ -106,7 +105,7 @@ public class PlayingState implements State{
     @Override
     public State update() {
         ticks++;
-        arena.updateBackground();
+        arena.update();
         player.setGoingUp(keyboard.isSpaceHeld());
 
         if (keyboard.isSpaceHeld()) {
@@ -144,7 +143,6 @@ public class PlayingState implements State{
             sound.playEffect("new_opponent_spawn");
         }
 
-        arena.updateForeground();
         hud.bringToFront();
 
         return this;
