@@ -157,7 +157,9 @@ public class PlayingState implements State{
         }
         projectiles.clear();
 
-        beams.clear();
+        for (LightningBeam beam : beams) {
+            beam.delete();
+        }
 
         for (PowerUp powerUp : powerUps) {
             powerUp.delete();
