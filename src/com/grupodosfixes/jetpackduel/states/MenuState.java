@@ -12,13 +12,14 @@ public class MenuState implements State{
     private static final String ARROW_PATH = "images/menu/selection_arrow.png";
 
     private static final int ARROW_X = 339;
-    private static final int[] ARROW_Y = {296, 371, 445, 520, 597};
+    private static final int[] ARROW_Y = {296, 335, 401, 467, 533, 599};
 
     private static final int NORMAL = 0;
     private static final int ENDLESS = 1;
     private static final int SOUND = 2;
     private static final int CONTROLS = 3;
     private static final int CREDITS = 4;
+    private static final int LEADERBOARD = 5;
 
     private final Game game;
     private Picture background;
@@ -69,6 +70,8 @@ public class MenuState implements State{
                     return new ControlsState(game);
                 case CREDITS:
                     return new CreditsState(game);
+                case LEADERBOARD:
+                    return new LeaderboardState(game);
             }
         }
 
