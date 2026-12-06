@@ -37,7 +37,9 @@ public class MenuState implements State{
         arrow = new Picture(ARROW_X, ARROW_Y[selected], ARROW_PATH);
         arrow.draw();
 
-        game.getSound().playMusicOnce("menu_soundtrack");
+        if (!game.getSound().isMusicPlaying("menu_soundtrack")) {
+            game.getSound().playMusicOnce("menu_soundtrack");
+        }
 
         game.getKeyboard().clearPressedKeys();
     }
@@ -62,6 +64,7 @@ public class MenuState implements State{
                 case ENDLESS:
                     return new PlayingState(game, GameMode.ENDLESS);
                 case SOUND:
+                    return new SoundSettingsState(game);
                 case CONTROLS:
                 case CREDITS:
                     return new CreditsState(game);

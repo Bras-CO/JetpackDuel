@@ -10,6 +10,7 @@ public class SoundManager {
     private Clip music;
     private int musicLevel = 10;
     private int effectsLevel = 10;
+    private String currentTrack;
 
     private Map<String, Clip> sounds = new HashMap<>();
 
@@ -130,6 +131,7 @@ public class SoundManager {
         if (music == null) {
             return;
         }
+        currentTrack = fileName;
         applyVolume(music, musicLevel);
         int startFrame = (int) (loopStartSeconds * music.getFormat().getFrameRate());
         music.setLoopPoints(startFrame, -1);
@@ -142,6 +144,7 @@ public class SoundManager {
         if (music == null) {
             return;
         }
+        currentTrack = fileName;
         applyVolume(music, musicLevel);
         music.start();
 
@@ -149,6 +152,7 @@ public class SoundManager {
 
     public void stopMusic() {
         if (music != null) {
+            currentTrack = null;
             music.stop();
             music.close();
             music = null;
@@ -162,5 +166,12 @@ public class SoundManager {
                 clip.stop();
             }
         }
+    }
+
+    public boolean isMusicPlaying(String fileName) {
+        if (music != null && music.isRunning() && fileName.equals(currentTrack)) {
+            return true;
+        }
+        return false;
     }
 }
