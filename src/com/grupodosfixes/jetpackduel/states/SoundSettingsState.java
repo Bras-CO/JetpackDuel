@@ -19,13 +19,13 @@ public class SoundSettingsState implements State{
     private static final int SELECT_MUSIC = 0;
     private static final int SELECT_EFFECTS = 1;
     private int selected = SELECT_MUSIC;
-    private static final int BOX_X = 648;
-    private static final int MUSIC_BOX_Y = 375;
-    private static final int EFFECTS_BOX_Y = 502;
-    private static final int BOX_WIDTH = 298;
-    private static final int BOX_HEIGHT = 30;
-    private static final int ARROW_X = 112;
-    private static final int[] ARROW_Y = {356, 484};
+    private static final int BOX_X = 627;
+    private static final int MUSIC_BOX_Y = 396;
+    private static final int EFFECTS_BOX_Y = 486;
+    private static final int BOX_WIDTH = 260;
+    private static final int BOX_HEIGHT = 16;
+    private static final int ARROW_X = 223;
+    private static final int[] ARROW_Y = {374, 463};
     private static final String ARROW_PATH = "images/menu/selection_arrow.png";
 
 
@@ -52,8 +52,8 @@ public class SoundSettingsState implements State{
         }
         musicRectangle = new Rectangle(BOX_X, MUSIC_BOX_Y, (double) (BOX_WIDTH * game.getSound().getMusicLevel()) / 10, BOX_HEIGHT);
         effectsRectangle = new Rectangle(BOX_X, EFFECTS_BOX_Y, (double) (BOX_WIDTH * game.getSound().getEffectsLevel()) / 10, BOX_HEIGHT);
-        musicRectangle.setColor(Color.YELLOW);
-        effectsRectangle.setColor(Color.YELLOW);
+        musicRectangle.setColor(Color.PINK);
+        effectsRectangle.setColor(Color.PINK);
         musicRectangle.fill();
         effectsRectangle.fill();
     }

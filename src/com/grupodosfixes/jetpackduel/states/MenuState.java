@@ -11,8 +11,8 @@ public class MenuState implements State{
     private static final String BACKGROUND_PATH = "images/menu/new_menu_screen.png";
     private static final String ARROW_PATH = "images/menu/selection_arrow.png";
 
-    private static final int ARROW_X = 339;
-    private static final int[] ARROW_Y = {296, 335, 401, 467, 533, 599};
+    private static final int ARROW_X = 318;
+    private static final int[] ARROW_Y = {224, 289, 354, 420, 486, 554};
 
     private static final int NORMAL = 0;
     private static final int ENDLESS = 1;
