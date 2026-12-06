@@ -7,7 +7,7 @@ public class OpponentFactory {
     private static final double HP_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
     private static final double SPEED_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
     private static final double PROJECTILE_SPEED_INCREASE_PER_OPPONENT = 0.1; // 10% increase per opponent
-    private static final int EVASIVE_START_LEVEL = 1;
+    private static final int EVASIVE_START_LEVEL = 4;
 
     private final int x;
     private final int y;
