@@ -12,6 +12,8 @@ public class EvasiveMovement implements MovementStrategy {
     private static final double EVADE_CHANCE = 0.8;
     private int ticksUntilDecision = 0;
     private boolean evading = false;
+    private int evadesInARow = 0;
+    private static final int MAX_EVADES_IN_A_ROW = 2;
 
     public EvasiveMovement(Player player, int minY, int maxY) {
         if (minY > maxY) {
@@ -47,12 +49,14 @@ public class EvasiveMovement implements MovementStrategy {
         ticksUntilDecision--;
         if (ticksUntilDecision <= 0) {
             ticksUntilDecision = DECISION_TICKS;
-            if (Math.random() < EVADE_CHANCE) {
+            if (Math.random() < EVADE_CHANCE && evadesInARow < MAX_EVADES_IN_A_ROW) {
+                evadesInARow++;
                 evading = true;
             }
             else  {
                 evading = false;
-                targetY = Math.random() * (maxY - minY);
+                targetY = minY +  Math.random() * (maxY - minY);
+                evadesInARow = 0;
             }
         }
         if (evading) {
