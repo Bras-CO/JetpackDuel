@@ -64,8 +64,7 @@ public class MenuState implements State{
                 case SOUND:
                 case CONTROLS:
                 case CREDITS:
-
-                    return this;
+                    return new CreditsState(game);
             }
         }
 
