@@ -172,6 +172,7 @@ public class PlayingState implements State{
         sound.stopEffect("jetpack");
         mouse.setEnabled(false);
         pauseMenu = new PauseMenuOverlay();
+        game.getSound().pauseMusic();
     }
 
     private void resumeGame() {
@@ -179,6 +180,7 @@ public class PlayingState implements State{
         pauseMenu = null;
         keyboard.clearPressedKeys();
         mouse.setEnabled(true);
+        game.getSound().resumeMusic();
     }
 
     @Override

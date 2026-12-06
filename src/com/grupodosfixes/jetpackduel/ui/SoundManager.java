@@ -11,8 +11,26 @@ public class SoundManager {
     private int musicLevel = 10;
     private int effectsLevel = 10;
     private String currentTrack;
+    private boolean isLooping = false;
 
     private Map<String, Clip> sounds = new HashMap<>();
+
+    public void pauseMusic() {
+        if (music != null) {
+            music.stop();
+        }
+    }
+
+    public void resumeMusic() {
+        if (music != null) {
+            if (isLooping) {
+                music.loop(Clip.LOOP_CONTINUOUSLY);
+            }
+            else  {
+                music.stop();
+            }
+        }
+    }
 
     private void applyVolume(Clip clip, int level) {
         if (clip == null || !clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
@@ -140,6 +158,7 @@ public class SoundManager {
         int startFrame = (int) (loopStartSeconds * music.getFormat().getFrameRate());
         music.setLoopPoints(startFrame, -1);
         music.loop(Clip.LOOP_CONTINUOUSLY);
+        isLooping = true;
     }
 
     public void playMusicOnce(String fileName) {
@@ -151,6 +170,7 @@ public class SoundManager {
         currentTrack = fileName;
         applyVolume(music, musicLevel);
         music.start();
+        isLooping = false;
 
     }
 
