@@ -6,6 +6,7 @@ public class TrackingMovement implements MovementStrategy {
     private final int minY;
     private final int maxY;
     private double positionY;
+    private double targetY;
     private boolean initialized;
 
     public TrackingMovement(Player player, int minY, int maxY) {
@@ -21,14 +22,24 @@ public class TrackingMovement implements MovementStrategy {
     public void move(Opponent opponent) {
         if (!initialized) {
             positionY = opponent.getY();
+            targetY = positionY;
             initialized = true;
         }
 
-        double targetY = player.getY() + player.getHeight() / 2.0 - opponent.getHeight() / 2.0;
-        targetY = Math.max(minY, Math.min(maxY, targetY));
+        double playerCenterY = player.getY() + player.getHeight() / 2.0;
+        double opponentHalfHeight = opponent.getHeight() / 2.0;
 
-        double distance = targetY - positionY;
-        positionY += Math.signum(distance) * Math.min(opponent.getSpeed(), Math.abs(distance));
+        double distanceAtMin = Math.abs(playerCenterY - (minY + opponentHalfHeight));
+        double distanceAtMax = Math.abs(playerCenterY - (maxY + opponentHalfHeight));
+
+        if  (distanceAtMin > distanceAtMax) {
+            targetY = minY;
+        } else if (distanceAtMin < distanceAtMax) {
+            targetY = maxY;
+        }
+
+        double distanceToTarget = targetY - positionY;
+        positionY += Math.signum(distanceToTarget) * Math.min(opponent.getSpeed(), Math.abs(distanceToTarget));
 
         opponent.y = (int) Math.round(positionY);
         opponent.updateSpritePosition();
