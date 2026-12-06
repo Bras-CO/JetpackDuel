@@ -13,7 +13,7 @@ public class GameOverState implements State{
 
     private static final String GAME_OVER_PATH = "images/menu/new_game_over.png";
     private static final String HIGH_SCORE_PATH = "images/menu/new_high_score.png";
-    private static final int HIGH_SCORE_TEXT_Y = 520;
+    private static final int HIGH_SCORE_TEXT_Y = 438;
     private static final int GAME_OVER_TEXT_Y = 630;
     private final Game game;
     private final GameMode mode;

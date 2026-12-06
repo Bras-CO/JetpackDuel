@@ -15,7 +15,7 @@ import java.util.Locale;
 
 public class LeaderboardState implements State {
 
-    private static final String BACKGROUND_PATH = "images/menu/new_menu_screen.png";
+    private static final String BACKGROUND_PATH = "images/menu/leaderboard.png";
     private static final int PANEL_X = 250;
     private static final int PANEL_Y = 145;
     private static final int PANEL_WIDTH = 780;
