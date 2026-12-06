@@ -9,6 +9,10 @@ public class Opponent extends Character {
     }
 
     public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp) {
+        this(x, y, width, height, speed, minY, maxY, maxHp, new RandomMovement(minY, maxY));
+    }
+
+    public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp, MovementStrategy movementStrategy) {
         super(x, y, width, height, speed, "images/characters/opponent.png");
 
         if (speed <= 0) {
@@ -20,7 +24,7 @@ public class Opponent extends Character {
 
         setMaxHp(maxHp);
         this.y = Math.max(minY, Math.min(maxY, y));
-        this.movementStrategy = new RandomMovement(minY, maxY);
+        this.movementStrategy = movementStrategy;
     }
 
     @Override
