@@ -69,7 +69,7 @@ public class PauseMenuOverlay {
 
         if (up != down) {
             selectedOption = 1 - selectedOption;
-            refreshText();
+            refreshSelection();
             sound.playEffect("menu_selecting");
         }
 
@@ -122,13 +122,17 @@ public class PauseMenuOverlay {
         centerText(firstOption);
         centerText(secondOption);
 
-        firstOption.setColor(selectedOption == 0 ? Color.YELLOW : Color.WHITE);
-        secondOption.setColor(selectedOption == 1 ? Color.YELLOW : Color.WHITE);
-        title.setColor(Color.WHITE);
+        refreshSelection();
     }
 
     private void centerText(Text text) {
         double targetX = (GameConfig.SCREEN_WIDTH - text.getWidth()) / 2.0;
         text.translate(targetX - text.getX(), 0);
+    }
+
+    private void refreshSelection() {
+        firstOption.setColor(selectedOption == 0 ? Color.YELLOW : Color.WHITE);
+        secondOption.setColor(selectedOption == 1 ? Color.YELLOW : Color.WHITE);
+        title.setColor(Color.WHITE);
     }
 }
