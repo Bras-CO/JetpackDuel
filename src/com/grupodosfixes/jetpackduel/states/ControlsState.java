@@ -16,6 +16,8 @@ public class ControlsState implements State{
 
     @Override
     public void enter() {
+        game.getKeyboard().clearPressedKeys();
+
         background = new Picture(0,0,CONTROLS_SCREEN);
         background.draw();
 
