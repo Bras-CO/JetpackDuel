@@ -3,7 +3,7 @@ package com.grupodosfixes.jetpackduel.types;
 public enum BulletType {
 
     NORMAL(2, "images/projectiles/player_bullet_wind.png", 48, null, 0),
-    FIRE(3, "images/projectiles/player_bullet_fire.png", 48, EffectType.ON_FIRE, 3);
+    FIRE(12, "images/projectiles/player_bullet_fire.png", 48, EffectType.ON_FIRE, 3);
 
     private final int damage;
     private final String imagePath;

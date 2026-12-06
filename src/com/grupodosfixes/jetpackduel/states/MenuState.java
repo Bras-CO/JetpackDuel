@@ -19,6 +19,7 @@ public class MenuState implements State{
     private static final int SOUND = 2;
     private static final int CONTROLS = 3;
     private static final int CREDITS = 4;
+    private static final int LEADERBOARD = 5;
 
     private final Game game;
     private Picture background;
@@ -69,6 +70,8 @@ public class MenuState implements State{
                     return new ControlsState(game);
                 case CREDITS:
                     return new CreditsState(game);
+                case LEADERBOARD:
+                    return new LeaderboardState(game);
             }
         }
 

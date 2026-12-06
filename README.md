@@ -13,7 +13,7 @@ The bot on the other side throws projectiles at you. Dodge them and **shoot back
 Power-ups fly in from the right. Grab them to heal, shield yourself or hit the bot hard.
 The first one to reach **0 HP** loses.
 
-Choose **Normal** for a single duel, or **Endless** to face increasingly stronger opponents and see how many rounds you can survive.
+Choose **Normal** for a single duel, or **Endless** to face increasingly stronger opponents and see how many rounds you can survive. The five best Endless scores are saved locally in `highscores.csv` in the game's working directory. When a run qualifies for the leaderboard, enter a three-character name using letters and numbers.
 
 ### Controls
 
@@ -43,8 +43,9 @@ Choose **Normal** for a single duel, or **Endless** to face increasingly stronge
 - **Status effects** carried by projectiles and power-ups (on fire, shocked, slowed, immobilized, shielded, empowered)
 - **HUD**: portraits and health bars for both fighters. The bars drain proportionally, fighting-game style
 - **Game modes**: Normal ends after one duel; Endless increases opponent difficulty from round to round
+- **Endless leaderboard**: locally saves the top five scores by completed opponents; qualifying runs can be recorded with a three-character alphanumeric name
 - **Pause menu**: resume the current match or confirm returning to the main menu
-- **Screens**: main menu, controls, sound settings, credits, pause menu, Victory and Game Over
+- **Screens**: main menu, controls, sound settings, credits, pause menu, initials entry, leaderboard, Victory and Game Over
 - **Original soundtrack and sound effects**: menu and battle music, victory/defeat tracks, and 16 sound effects
 - **AABB collision detection** shared by everything through the `Collidable` interface
 
@@ -86,10 +87,11 @@ src/com/grupodosfixes/jetpackduel/
 ├── effects/      StatusEffect
 ├── input/        GameKeyboard, GameMouse
 ├── objects/      Bullet, BulletManager, Projectile, PowerUp, Collidable, CollisionDetector
-├── states/       Menu, Playing, Pause menu, Controls, Sound Settings, Credits, Victory, Game Over
+├── states/       Menu, Playing, Pause menu, Name Entry, Leaderboard, Controls, Sound Settings, Credits, Victory, Game Over
 ├── types/        EffectType, GameMode, PowerType, ProjectileType
 ├── ui/           Arena, HUD, SoundManager
 ├── Game.java     game loop and state transitions
+├── Leaderboard.java
 ├── ScoreManager.java
 └── Main.java     entry point
 
