@@ -34,4 +34,5 @@ bin/
 .vscode/
 
 ### Mac OS ###
-.DS_Storehs_err_pid*.log
+.DS_Store
+hs_err_pid*.log
