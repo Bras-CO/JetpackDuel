@@ -14,6 +14,8 @@ public class SoundSettingsState implements State{
     private Rectangle musicRectangle;
     private Rectangle effectsRectangle;
     private GameKeyboard keyboard;
+    private Picture arrow;
+
     private static final int SELECT_MUSIC = 0;
     private static final int SELECT_EFFECTS = 1;
     private int selected = SELECT_MUSIC;
@@ -22,6 +24,10 @@ public class SoundSettingsState implements State{
     private static final int EFFECTS_BOX_Y = 502;
     private static final int BOX_WIDTH = 298;
     private static final int BOX_HEIGHT = 30;
+    private static final int ARROW_X = 112;
+    private static final int[] ARROW_Y = {356, 484};
+    private static final String ARROW_PATH = "images/menu/selection_arrow.png";
+
 
     public SoundSettingsState(Game game) {
         this.game = game;
@@ -34,6 +40,8 @@ public class SoundSettingsState implements State{
         background = new Picture(0,0,"images/menu/sound_settings.png");
         background.draw();
         drawBars();
+        arrow = new Picture(ARROW_X, ARROW_Y[0], ARROW_PATH);
+        arrow.draw();
 
     }
 
@@ -65,9 +73,11 @@ public class SoundSettingsState implements State{
             game.getSound().playEffect("menu_click_sound");
             if (selected == SELECT_MUSIC) {
                 selected = SELECT_EFFECTS;
+                arrow.translate(0, ARROW_Y[1] - ARROW_Y[0]);
             }
             else  {
                 selected = SELECT_MUSIC;
+                arrow.translate(0, ARROW_Y[0] - ARROW_Y[1]);
             }
             drawBars();
         }
@@ -94,6 +104,7 @@ public class SoundSettingsState implements State{
         background.delete();
         musicRectangle.delete();
         effectsRectangle.delete();
+        arrow.delete();
 
     }
 
