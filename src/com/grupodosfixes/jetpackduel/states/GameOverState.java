@@ -13,7 +13,8 @@ public class GameOverState implements State{
 
     private static final String GAME_OVER_PATH = "images/menu/new_game_over.png";
     private static final String HIGH_SCORE_PATH = "images/menu/new_high_score.png";
-    private static final int HIGH_SCORE_TEXT_Y = 438;
+    private static final int HIGH_SCORE_TEXT_Y = 425;
+    private static final int HIGH_SCORE_PROMPT_Y = 464;
     private static final int GAME_OVER_TEXT_Y = 630;
     private final Game game;
     private final GameMode mode;
@@ -23,9 +24,12 @@ public class GameOverState implements State{
     private boolean qualifyingRun;
     private Text prompt;
 
-    public GameOverState(Game game, GameMode mode) {
+    private final long activePlayMillis;
+
+    public GameOverState(Game game, GameMode mode, long activePlayMillis) {
         this.game = game;
         this.mode = mode;
+        this.activePlayMillis = activePlayMillis;
     }
 
     @Override
@@ -34,7 +38,7 @@ public class GameOverState implements State{
         ScoreManager score = game.getScore();
 
         boolean endlessMode = mode == GameMode.ENDLESS;
-        qualifyingRun = endlessMode && game.getLeaderboard().qualifies(score.getKills());
+        qualifyingRun = endlessMode && game.getLeaderboard().qualifies(score.getKills(), activePlayMillis);
 
         String path = qualifyingRun ? HIGH_SCORE_PATH : GAME_OVER_PATH;
         background = new Picture(0, 0, path);
@@ -42,21 +46,29 @@ public class GameOverState implements State{
 
         if (endlessMode) {
             if (score.getKills() > 0) {
-            String text = "Defeated " + score.getKills()
-                    + " enemies. Reached round " + score.getRound() + "!";
-            int textY = qualifyingRun ? HIGH_SCORE_TEXT_Y : GAME_OVER_TEXT_Y;
+                String text;
+                int textY;
+                if (qualifyingRun) {
+                    text = "Reached Round " + score.getRound()
+                            + " and lasted " + formatDuration(activePlayMillis) + "!";
+                    textY = HIGH_SCORE_TEXT_Y;
+                } else {
+                    text = "Defeated " + score.getKills()
+                            + " enemies. Reached round " + score.getRound() + "!";
+                    textY = GAME_OVER_TEXT_Y;
+                }
 
-            message = new Text(0, textY, text);
-            message.translate((GameConfig.SCREEN_WIDTH - message.getWidth()) / 2.0, 0);
-            message.setColor(Color.WHITE);
-            message.grow(message.getWidth() / 2.0, 10);
-            message.draw();
+                message = new Text(0, textY, text);
+                message.translate((GameConfig.SCREEN_WIDTH - message.getWidth()) / 2.0, 0);
+                message.setColor(Color.WHITE);
+                message.grow(message.getWidth() / 2.0, 10);
+                message.draw();
             }
         }
 
         if (qualifyingRun) {
-            prompt = new Text(0, 620, "Press Enter to enter your initials");
-            prompt.translate((GameConfig.SCREEN_WIDTH - prompt.getWidth()) / 4.0, 5);
+            prompt = new Text(0, HIGH_SCORE_PROMPT_Y, "Press Enter to enter your initials");
+            prompt.translate((GameConfig.SCREEN_WIDTH - prompt.getWidth()) / 2.0, 0);
             prompt.setColor(Color.WHITE);
             prompt.draw();
             game.getSound().playMusicOnce("victory");
@@ -72,7 +84,7 @@ public class GameOverState implements State{
             game.getSound().playEffect("menu_click_sound");
 
             if (qualifyingRun) {
-                return new NameEntryState(game, game.getScore().getKills());
+                return new NameEntryState(game, game.getScore().getKills(), activePlayMillis);
             }
             return new MenuState(game);
         }
@@ -88,5 +100,10 @@ public class GameOverState implements State{
         if (prompt != null) {
             prompt.delete();
         }
+    }
+
+    private String formatDuration(long durationMillis) {
+        long totalSeconds = durationMillis / 1000;
+        return String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
     }
 }

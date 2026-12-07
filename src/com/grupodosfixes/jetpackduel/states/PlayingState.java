@@ -62,6 +62,9 @@ public class PlayingState implements State{
     private int ticks;
     private int ticksUntilProjectile;
 
+    private long runStartedNanos;
+    private long pausedDurationNanos;
+    private long pauseStartedNanos;
 
     public PlayingState(Game game, GameMode mode) {
         this.game = game;
@@ -102,6 +105,10 @@ public class PlayingState implements State{
         ticksUntilProjectile = 0;
 
         sound.playMusic("game_soundtrack_2", 54);
+
+        runStartedNanos = System.nanoTime();
+        pausedDurationNanos = 0;
+        pauseStartedNanos = 0;
     }
 
     @Override
@@ -146,7 +153,7 @@ public class PlayingState implements State{
         updatePowerUps();
 
         if (player.isDead()) {
-            return new GameOverState(game, mode);
+            return new GameOverState(game, mode, getActivePlayMillis());
         }
 
         if (opponent.isDead()) {
@@ -172,6 +179,7 @@ public class PlayingState implements State{
         player.setGoingUp(false);
         sound.stopEffect("jetpack");
         mouse.setEnabled(false);
+        pauseStartedNanos = System.nanoTime();
         pauseMenu = new PauseMenuOverlay();
         game.getSound().pauseMusic();
     }
@@ -179,6 +187,8 @@ public class PlayingState implements State{
     private void resumeGame() {
         pauseMenu.delete();
         pauseMenu = null;
+        pausedDurationNanos += System.nanoTime() - pauseStartedNanos;
+        pauseStartedNanos = 0;
         keyboard.clearPressedKeys();
         mouse.setEnabled(true);
         game.getSound().resumeMusic();
@@ -370,5 +380,10 @@ public class PlayingState implements State{
         opponent.delete();
         opponent = opponentFactory.createNextOpponent();
         hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
+    }
+
+    private long getActivePlayMillis() {
+        long elapsedNanos = System.nanoTime() - runStartedNanos - pausedDurationNanos;
+        return Math.max(0, elapsedNanos / 1_000_000L);
     }
 }
