@@ -14,9 +14,9 @@ public class NameEntryState implements State {
 
     private static final String BACKGROUND_PATH = "images/menu/new_high_score.png";
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    private static final int LETTER_Y = 515;
-    private static final int LETTER_START_X = 600;
-    private static final int LETTER_GAP = 40;
+    private static final int LETTER_Y = 438;
+    private static final int LETTER_START_X = 590;
+    private static final int LETTER_GAP = 50;
 
     private final Game game;
     private final int completedRounds;
@@ -42,21 +42,23 @@ public class NameEntryState implements State {
         background = new Picture(0, 0, BACKGROUND_PATH);
         background.draw();
 
-        scoreText = centeredText(470, "Completed rounds: " + completedRounds);
+        scoreText = centeredText(610, "Completed rounds: " + completedRounds);
         scoreText.setColor(Color.WHITE);
         scoreText.draw();
+        scoreText.grow(scoreText.getWidth() / 4.0, 5);
 
         for (int i = 0; i < letters.length; i++) {
             letters[i] = new Text(LETTER_START_X + i * LETTER_GAP, LETTER_Y, String.valueOf(name[i]));
-            letters[i].grow(8, 12);
+            letters[i].grow(12, 18);
             letters[i].draw();
         }
 
-        instructions = centeredText(620, "UP/DOWN: CHANGE CHARACTER   ENTER: CONFIRM   ESC: SKIP");
+        instructions = centeredText(655, "UP/DOWN: CHANGE CHARACTER   ENTER: CONFIRM   ESC: SKIP");
         instructions.setColor(Color.WHITE);
+        instructions.grow(instructions.getWidth() / 4.0, 5);
         instructions.draw();
 
-        errorText = centeredText(575, "");
+        errorText = centeredText(690, "");
         errorText.setColor(Color.RED);
         errorText.draw();
 

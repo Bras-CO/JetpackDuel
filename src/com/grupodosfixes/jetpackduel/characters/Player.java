@@ -70,7 +70,7 @@ public class Player extends Character {
         this.immobilizedOverlayX = x;
         this.immobilizedOverlayY = y;
 
-        this.shieldedOverlay = new Picture(x, y, "images/status_effects/shielded.png");
+        this.shieldedOverlay = new Picture(x, y, "images/status_effects/ornate_shield.png");
         this.shieldedOverlayX = x;
         this.shieldedOverlayY = y;
     }
