@@ -20,18 +20,19 @@ public class NameEntryState implements State {
 
     private final Game game;
     private final int completedRounds;
+    private final long activePlayMillis;
     private final char[] name = {'A', 'A', 'A'};
     private final Text[] letters = new Text[3];
 
     private Picture background;
-    private Text scoreText;
     private Text instructions;
     private Text errorText;
     private int selectedLetter;
 
-    public NameEntryState(Game game, int completedRounds) {
+    public NameEntryState(Game game, int completedRounds, long activePlayMillis) {
         this.game = game;
         this.completedRounds = completedRounds;
+        this.activePlayMillis = activePlayMillis;
     }
 
     @Override
@@ -42,20 +43,16 @@ public class NameEntryState implements State {
         background = new Picture(0, 0, BACKGROUND_PATH);
         background.draw();
 
-        scoreText = centeredText(610, "Completed rounds: " + completedRounds);
-        scoreText.setColor(Color.WHITE);
-        scoreText.draw();
-        scoreText.grow(scoreText.getWidth() / 4.0, 5);
-
         for (int i = 0; i < letters.length; i++) {
             letters[i] = new Text(LETTER_START_X + i * LETTER_GAP, LETTER_Y, String.valueOf(name[i]));
-            letters[i].grow(12, 18);
+            letters[i].grow(8, 18);
             letters[i].draw();
         }
 
-        instructions = centeredText(655, "UP/DOWN: CHANGE CHARACTER   ENTER: CONFIRM   ESC: SKIP");
+        instructions = new Text(0, 475, "UP/DOWN: CHANGE CHARACTER   ENTER: CONFIRM   ESC: SKIP");
         instructions.setColor(Color.WHITE);
         instructions.grow(instructions.getWidth() / 4.0, 5);
+        instructions.translate((GameConfig.SCREEN_WIDTH - instructions.getWidth()) / 2.0 + 170, 0);
         instructions.draw();
 
         errorText = centeredText(690, "");
@@ -70,6 +67,12 @@ public class NameEntryState implements State {
         GameKeyboard keyboard = game.getKeyboard();
 
         if (keyboard.wasPressed(KeyboardEvent.KEY_ESC)) {
+            if (selectedLetter > 0) {
+                selectedLetter--;
+                refreshLetters();
+                game.getSound().playEffect("menu_selecting");
+                return this;
+            }
             return new MenuState(game);
         }
 
@@ -100,7 +103,7 @@ public class NameEntryState implements State {
         }
 
         try {
-            game.getLeaderboard().addScore(new String(name), completedRounds);
+            game.getLeaderboard().addScore(new String(name), completedRounds, activePlayMillis);
             return new LeaderboardState(game);
         } catch (IOException exception) {
             errorText.setText("Could not save score: " + exception.getMessage());
@@ -111,7 +114,6 @@ public class NameEntryState implements State {
     @Override
     public void exit() {
         background.delete();
-        scoreText.delete();
         instructions.delete();
         errorText.delete();
 
@@ -123,7 +125,7 @@ public class NameEntryState implements State {
     private void refreshLetters() {
         for (int i = 0; i < letters.length; i++) {
             letters[i].setText(String.valueOf(name[i]));
-            letters[i].setColor(i == selectedLetter ? Color.YELLOW : Color.WHITE);
+            letters[i].setColor(i == selectedLetter ? Color.PINK : Color.WHITE);
         }
     }
 
@@ -132,5 +134,4 @@ public class NameEntryState implements State {
         text.translate((GameConfig.SCREEN_WIDTH - text.getWidth()) / 2.0, 0);
         return text;
     }
-
 }

@@ -1,14 +1,12 @@
 package com.grupodosfixes.jetpackduel.states;
 
 import com.codeforall.online.simplegraphics.graphics.Color;
-import com.codeforall.online.simplegraphics.graphics.Rectangle;
 import com.codeforall.online.simplegraphics.graphics.Text;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.online.simplegraphics.pictures.Picture;
 import com.grupodosfixes.jetpackduel.Game;
 import com.grupodosfixes.jetpackduel.GameConfig;
 import com.grupodosfixes.jetpackduel.Leaderboard;
-import com.grupodosfixes.jetpackduel.input.GameKeyboard;
 
 import java.util.List;
 import java.util.Locale;
@@ -16,19 +14,11 @@ import java.util.Locale;
 public class LeaderboardState implements State {
 
     private static final String BACKGROUND_PATH = "images/menu/leaderboard.png";
-    private static final int PANEL_X = 250;
-    private static final int PANEL_Y = 145;
-    private static final int PANEL_WIDTH = 780;
-    private static final int PANEL_HEIGHT = 500;
-    private static final int ROW_START_Y = 300;
-    private static final int ROW_GAP = 31;
+    private static final int[] ROW_TEXT_Y = {311, 373, 435, 497, 559};
 
     private final Game game;
     private Picture background;
-    private Rectangle panel;
-    private Text title;
-    private Text[] rows;
-    private Text hint;
+    private Text[][] rows;
 
     public LeaderboardState(Game game) {
         this.game = game;
@@ -36,48 +26,32 @@ public class LeaderboardState implements State {
 
     @Override
     public void enter() {
-        GameKeyboard keyboard = game.getKeyboard();
-        keyboard.clearPressedKeys();
+        game.getKeyboard().clearPressedKeys();
 
         background = new Picture(0, 0, BACKGROUND_PATH);
         background.draw();
 
-        panel = new Rectangle(PANEL_X, PANEL_Y, PANEL_WIDTH, PANEL_HEIGHT);
-        panel.setColor(Color.BLACK);
-        panel.fill();
-
-        title = centeredText(205, "ENDLESS MODE - TOP 5");
-        title.setColor(Color.WHITE);
-        title.draw();
-
         List<Leaderboard.Entry> entries = game.getLeaderboard().getEntries();
-        rows = new Text[Leaderboard.MAX_ENTRIES];
+        rows = new Text[Math.min(entries.size(), ROW_TEXT_Y.length)][3];
 
         for (int i = 0; i < rows.length; i++) {
-            String row;
-            if (i < entries.size()) {
-                Leaderboard.Entry entry = entries.get(i);
-                row = String.format(
-                        Locale.ROOT,
-                        "%2d.  %s     %d completed rounds",
-                        i + 1,
-                        entry.getName(),
-                        entry.getCompletedRounds()
-                );
-            } else if (entries.isEmpty() && i == 0) {
-                row = "No scores yet";
-            } else {
-                row = String.format(Locale.ROOT, "%2d.  ---     ---", i + 1);
+            Leaderboard.Entry entry = entries.get(i);
+            int y = ROW_TEXT_Y[i];
+
+            rows[i][0] = new Text(490, y, entry.getName());
+            rows[i][0].grow(20, 8);
+
+            rows[i][1] = new Text(625, y, "Round " + (entry.getCompletedRounds() + 1));
+            rows[i][1].grow(30,8);
+
+            rows[i][2] = new Text(815, y, formatDuration(entry.getDurationMillis()));
+            rows[i][2].grow(20,8);
+
+            for (Text text : rows[i]) {
+                text.setColor(Color.WHITE);
+                text.draw();
             }
-
-            rows[i] = centeredText(ROW_START_Y + i * ROW_GAP, row);
-            rows[i].setColor(Color.WHITE);
-            rows[i].draw();
         }
-
-        hint = centeredText(665, "Press Enter or Escape to return");
-        hint.setColor(Color.WHITE);
-        hint.draw();
     }
 
     @Override
@@ -93,12 +67,11 @@ public class LeaderboardState implements State {
     @Override
     public void exit() {
         background.delete();
-        panel.delete();
-        title.delete();
-        hint.delete();
 
-        for (Text row : rows) {
-            row.delete();
+        for (Text[] row : rows) {
+            for (Text text : row) {
+                text.delete();
+            }
         }
     }
 
@@ -106,5 +79,15 @@ public class LeaderboardState implements State {
         Text text = new Text(0, y, value);
         text.translate((GameConfig.SCREEN_WIDTH - text.getWidth()) / 2.0, 0);
         return text;
+    }
+
+    private String formatDuration(long durationMillis) {
+        long totalSeconds = durationMillis / 1000;
+        return String.format(
+                Locale.ROOT,
+                "%02d:%02d",
+                totalSeconds / 60,
+                totalSeconds % 60
+        );
     }
 }
