@@ -13,6 +13,7 @@ import com.grupodosfixes.jetpackduel.input.GameMouse;
 import com.grupodosfixes.jetpackduel.objects.*;
 import com.grupodosfixes.jetpackduel.types.*;
 import com.grupodosfixes.jetpackduel.ui.Arena;
+import com.grupodosfixes.jetpackduel.ui.EffectsHUD;
 import com.grupodosfixes.jetpackduel.ui.HUD;
 import com.grupodosfixes.jetpackduel.ui.SoundManager;
 
@@ -49,6 +50,7 @@ public class PlayingState implements State{
 
     private Arena arena;
     private HUD hud;
+    private EffectsHUD effectsHUD;
     private Player player;
     private Opponent opponent;
     private OpponentFactory opponentFactory;
@@ -84,6 +86,7 @@ public class PlayingState implements State{
 
         hud = new HUD(mode == GameMode.ENDLESS);
         hud.updateScore(score.getKills(), score.getRound());
+        effectsHUD = new EffectsHUD();
 
         player = new Player(PLAYER_X, arena.getHeight() / 2 - PLAYER_HEIGHT / 2, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, arena.getHeight());
 
@@ -142,6 +145,7 @@ public class PlayingState implements State{
         opponent.updateEffects();
         hud.updatePlayerHP(player.getHp());
         hud.updateOpponentHP(opponent.getHp(), opponent.getMaxHp());
+        effectsHUD.update(player, opponent);
 
         player.update();
         opponent.update();
@@ -222,6 +226,7 @@ public class PlayingState implements State{
 
         player.delete();
         opponent.delete();
+        effectsHUD.delete();
         hud.delete();
         arena.delete();
     }

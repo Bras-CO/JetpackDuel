@@ -92,6 +92,10 @@ public class Player extends Character {
         fireBulletTicks = seconds * GameConfig.TICKS_PER_SECOND;
     }
 
+    public int getFireBulletTicksRemaining() {
+        return fireBulletTicks;
+    }
+
     //method for updating how much the player is going UP or DOWN
     @Override
     public void update() {
