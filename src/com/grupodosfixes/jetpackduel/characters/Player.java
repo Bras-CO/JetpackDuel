@@ -71,6 +71,9 @@ public class Player extends Character {
         this.immobilizedOverlayY = y;
 
         this.shieldedOverlay = new Picture(x, y, "images/status_effects/ornate_shield.png");
+        int shieldOffsetX = (width - shieldedOverlay.getWidth()) / 2 + 20;
+        int shieldOffsetY = (height - shieldedOverlay.getHeight()) / 2 + 10;
+        shieldedOverlay.translate(shieldOffsetX, shieldOffsetY);
         this.shieldedOverlayX = x;
         this.shieldedOverlayY = y;
     }
