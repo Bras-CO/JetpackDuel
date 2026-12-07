@@ -15,23 +15,15 @@ The bot on the other side casts projectiles at you: fireballs, ice balls, lightn
 Power-ups fly in from the right. Grab them to heal, become immune, speed up or turn your wind into fire.
 The first one to reach **0 HP** loses.
 
-<<<<<<< Updated upstream
-=======
 ### Game modes
 
 - **Normal**: one duel. Win and you get the Victory screen
 - **Endless**: every time you defeat a bot, a stronger one takes its place. How many can you beat? The **top 5** runs are saved to a leaderboard with your initials
 
->>>>>>> Stashed changes
 ### Controls
 
 | Action | Key |
 |---|---|
-<<<<<<< Updated upstream
-| Start the game (on the menu) | **Space** |
-| Fly up (hold) | **Space** |
-| Shoot | **Left mouse button** |
-=======
 | Navigate menus | **Up / Down**, then **Enter** |
 | Fly up (hold) | **Space** |
 | Shoot | **Left mouse button** |
@@ -39,28 +31,12 @@ The first one to reach **0 HP** loses.
 | Go back from any menu screen | **Escape** or **Enter** |
 | Sound settings | **Up / Down** to choose Music or Effects, **Left / Right** to change the volume |
 | Enter your initials | **Up / Down** to change the letter, **Enter** to confirm, **Escape** to skip |
->>>>>>> Stashed changes
 | Quit | Close the window |
 
 ---
 
 ## ✨ Features
 
-<<<<<<< Updated upstream
-- **Jetpack physics**: gravity, thrust and a speed cap, so movement feels smooth instead of instant
-- **Bot opponent**: moves up and down with random pauses and direction changes, and throws a projectile every 25–75 ticks
-- **4 projectile types**, each with its own damage, speed, sprite and impact sound:
-  - 🔥 **Flame**
-  - 🪨 **Boulder**: slow but heavy
-  - ⚡ **Lightning**: fastest, lower damage
-  - ❄️ **Ice Ball**
-- **4 power-ups**: ❤️ Heart (heal), 🛡️ Armor, 🔥 Flame and ⚡ Lightning Strike
-- **Status effects** carried by projectiles and power-ups (on fire, shocked, slowed, immobilized, shielded, empowered)
-- **HUD**: portraits and health bars for both fighters. The bars drain proportionally, fighting-game style
-- **Screens**: main menu, Victory and Game Over
-- **Original soundtrack and sound effects**: menu and battle music, victory/defeat tracks, and 12 sound effects
-- **AABB collision detection** shared by everything through the `Collidable` interface
-=======
 **Gameplay**
 - **Flying physics**: thrust, gravity and a speed cap, so movement feels smooth instead of instant
 - **4 enemy projectiles**, each with its own damage, speed, sprite, sound and status effect:
@@ -93,7 +69,6 @@ The first one to reach **0 HP** loses.
 - **Original soundtrack** (menu, battle, victory and defeat themes) and 16 sound effects
 - Separate **music and effects volume**, adjustable in-game
 - The menu music keeps playing between menu screens, and the battle music pauses with the game
->>>>>>> Stashed changes
 
 ---
 
@@ -150,13 +125,6 @@ src/com/grupodosfixes/jetpackduel/
 │                 MovementStrategy, RandomMovement, EvasiveMovement
 ├── effects/      StatusEffect
 ├── input/        GameKeyboard, GameMouse
-<<<<<<< Updated upstream
-├── objects/      Bullet, BulletManager, Projectile, PowerUp, Collidable, CollisionDetector
-├── types/        EffectType, GameState, PowerType, ProjectileType
-├── ui/           Arena, HUD, SoundManager
-├── Game          game loop, states, spawning, collisions
-└── Main          entry point
-=======
 ├── objects/      Bullet, BulletManager, Projectile, LightningBeam, PowerUp,
 │                 Collidable, Deletable, CollisionDetector
 ├── states/       State, MenuState, PlayingState, PauseMenuOverlay, VictoryState,
@@ -172,7 +140,6 @@ src/com/grupodosfixes/jetpackduel/
 
 test/com/grupodosfixes/jetpackduel/test/
 └── GameTests, TestMain, FakeRectangles
->>>>>>> Stashed changes
 
 resources/
 ├── images/   backgrounds, characters, hud, menu, power_ups, projectiles, status_effects
@@ -183,14 +150,6 @@ resources/
 
 ## 👥 Team: Grupo dos Fixes
 
-<<<<<<< Updated upstream
-| Member | GitHub | Main contributions |
-|---|---|---|
-| Joel Araújo | [@Bras-CO](https://github.com/Bras-CO) 
-| Margarida | [@margaridalerias](https://github.com/margaridalerias) 
-| André Neto | [@DravenDary](https://github.com/DravenDary) 
-| André Rocha | [@Dredre2](https://github.com/Dredre2) 
-=======
 | Member | GitHub |
 |---|---|
 | Joel Araújo | [@Bras-CO](https://github.com/Bras-CO) |
@@ -199,7 +158,6 @@ resources/
 | André Rocha | [@Dredre2](https://github.com/Dredre2) |
 
 For the full story of how the game evolved, see [`PROGRESS_WEEK09.md`](PROGRESS_WEEK09.md) (Week 9) and [`PROGRESS.md`](PROGRESS.md) (Week 8 MVP).
->>>>>>> Stashed changes
 
 ---
 
@@ -207,5 +165,5 @@ For the full story of how the game evolved, see [`PROGRESS_WEEK09.md`](PROGRESS_
 
 - **SimpleGraphics** library by Code for All
 - **Music and sound design**: original work by Joel Araújo
-- **In-game art** (arena, characters, power-ups, projectiles): original designs by Ângela Aragão.
+- **In-game art** (arena, characters, power-ups, projectiles): original designs by Ângela Aragão
 - **Menu screens and HUD frames**: AI-generated in the same style, then edited and resized by the team
