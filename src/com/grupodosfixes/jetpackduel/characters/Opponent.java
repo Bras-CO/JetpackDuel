@@ -2,13 +2,26 @@ package com.grupodosfixes.jetpackduel.characters;
 
 public class Opponent extends Character {
 
-    private final int minY;
-    private final int maxY;
-    private int direction = 1; // 1 for down, -1 for up
-    private int pauseTicks;
+    private static final String DEFAULT_IMAGE = "images/characters/opponent1.png";
 
-    public Opponent(int x, int y, int width, int height, int speed, int minY, int maxY) {
-        super(x, y, width, height, speed, "images/characters/opponent.png");
+    private final MovementStrategy movementStrategy;
+
+    public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY) {
+        this(x, y, width, height, speed, minY, maxY, BASE_HP);
+    }
+
+    public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp) {
+        this(x, y, width, height, speed, minY, maxY, maxHp, new RandomMovement(minY, maxY));
+    }
+
+    public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp,
+                    MovementStrategy movementStrategy) {
+        this(x, y, width, height, speed, minY, maxY, maxHp, movementStrategy, DEFAULT_IMAGE);
+    }
+
+    public Opponent(int x, int y, int width, int height, double speed, int minY, int maxY, int maxHp,
+                    MovementStrategy movementStrategy, String imagePath) {
+        super(x, y, width, height, speed, imagePath);
 
         if (speed <= 0) {
             throw new IllegalArgumentException("Speed must be positive");
@@ -17,36 +30,13 @@ public class Opponent extends Character {
             throw new IllegalArgumentException("minY must not be greater than maxY");
         }
 
-        this.minY = minY;
-        this.maxY = maxY;
-        this.y  = Math.max(minY, Math.min(maxY, y));
+        setMaxHp(maxHp);
+        this.y = Math.max(minY, Math.min(maxY, y));
+        this.movementStrategy = movementStrategy;
     }
 
     @Override
     public void update() {
-        if (pauseTicks > 0) {
-            pauseTicks--;
-            return;
-        }
-
-        y += direction * speed;
-
-        if (y <= minY) {
-            y = minY;
-            direction = 1; // Change direction to down
-            pauseAndChangeDirection();
-        } else if (y >= maxY) {
-            y = maxY;
-            direction = -1; // Change direction to up
-            pauseAndChangeDirection();
-        } else if (Math.random() < 0.01) { // 1% chance to change direction randomly
-            direction = direction == 1 ? -1 : 1; // Toggle direction
-            pauseAndChangeDirection();
-        }
-        updateSpritePosition();
-    }
-
-    private void pauseAndChangeDirection() {
-        pauseTicks = 8 + (int)(Math.random() * 23); // Pause for 8 to 30 ticks
+        movementStrategy.move(this);
     }
 }

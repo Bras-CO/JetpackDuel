@@ -15,22 +15,19 @@ The bot on the other side casts projectiles at you: fireballs, ice balls, lightn
 Power-ups fly in from the right. Grab them to heal, become immune, speed up or turn your wind into fire.
 The first one to reach **0 HP** loses.
 
-### Game modes
-
-- **Normal**: one duel. Win and you get the Victory screen
-- **Endless**: every time you defeat a bot, a stronger one takes its place. How many can you beat? The **top 5** runs are saved to a leaderboard with your initials
+Choose **Normal** for a single duel, or **Endless** to face increasingly stronger opponents and see how many rounds you can survive. The five best Endless scores are saved locally in `highscores.csv` in the game's working directory. When a run qualifies for the leaderboard, enter a three-character name using letters and numbers.
 
 ### Controls
 
 | Action | Key |
 |---|---|
-| Navigate menus | **Up / Down**, then **Enter** |
+| Choose a menu option / start a game | **Up / Down**, then **Enter** |
 | Fly up (hold) | **Space** |
 | Shoot | **Left mouse button** |
-| Pause / resume | **Escape** |
-| Go back from any menu screen | **Escape** or **Enter** |
-| Sound settings | **Up / Down** to choose Music or Effects, **Left / Right** to change the volume |
-| Enter your initials | **Up / Down** to change the letter, **Enter** to confirm, **Escape** to skip |
+| Pause or resume gameplay | **Escape** |
+| Navigate pause menu / confirmation choices | **Up / Down**, then **Enter** |
+| Cancel the return-to-menu confirmation | **Escape** or select **Cancel** |
+| Adjust sound settings | **Up / Down** to choose, **Left / Right** to adjust |
 | Quit | Close the window |
 
 ---

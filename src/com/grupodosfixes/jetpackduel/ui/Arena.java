@@ -6,55 +6,66 @@ import com.grupodosfixes.jetpackduel.objects.Collidable;
 public class Arena {
 
     private static final String BACKGROUND_PATH = "images/backgrounds/arena_background_smallscreen.png";
-    private static final int SCROLL_SPEED = 2; // px per frame
+    private static final String FOREGROUND_PATH = "images/backgrounds/arena_foreground.png";
+    private static final double BACKGROUND_SPEED = 2;
+    private static final double FOREGROUND_SPEED = 5;
 
-    //storing 2 copies of the background
-    private final Picture background1;
-    private final Picture background2;
+    // each layer is two copies of the same image, plus their tracked x positions
+    private final Picture[] background = new Picture[2];
+    private final double[] backgroundX = new double[2];
+    private final Picture[] foreground = new Picture[2];
+    private final double[] foregroundX = new double[2];
+
     private final int width;
-    private int x1;
-    private int x2;
 
     public Arena() {
-        background1 = new Picture(0, 0, BACKGROUND_PATH);
-        width = background1.getWidth();
-        background2 = new Picture(width, 0, BACKGROUND_PATH);
+        // the layer created (drawn) last appears on top
+        width = createLayer(background, backgroundX, BACKGROUND_PATH);
+        createLayer(foreground, foregroundX, FOREGROUND_PATH);
+    }
 
-        x1 = 0;
-        x2 = width;
-
-        background1.draw();
-        background2.draw();
+    private int createLayer(Picture[] pics, double[] xs, String path) {
+        pics[0] = new Picture(0, 0, path);
+        int w = pics[0].getWidth();
+        pics[1] = new Picture(w, 0, path);
+        xs[0] = 0;
+        xs[1] = w;
+        pics[0].draw();
+        pics[1].draw();
+        return w;
     }
 
     public void update() {
-        background1.translate(-SCROLL_SPEED, 0);
-        background2.translate(-SCROLL_SPEED, 0);
-        x1 -= SCROLL_SPEED;
-        x2 -= SCROLL_SPEED;
+        scroll(background, backgroundX, BACKGROUND_SPEED);
+        scroll(foreground, foregroundX, FOREGROUND_SPEED);
+    }
 
-        // once an image is fully off the left edge, put it behind the other one
-        if (x1 <= -width) {
-            background1.translate(2 * width, 0);
-            x1 += 2 * width;
+    private void scroll(Picture[] pics, double[] xs, double speed) {
+        for (int i = 0; i < 2; i++) {
+            pics[i].translate(-speed, 0);
+            xs[i] -= speed;
+
+            // fully off the left edge: put it behind the other copy
+            if (xs[i] <= -width) {
+                pics[i].translate(2 * width, 0);
+                xs[i] += 2 * width;
+            }
         }
-        if (x2 <= -width) {
-            background2.translate(2 * width, 0);
-            x2 += 2 * width;
+    }
+
+    public int getHeight() { return background[0].getHeight(); }
+    public int getWidth() { return width; }
+
+    public boolean isOutOfBounds(Collidable c) {
+        return c.getX() < 0 || c.getY() < 0
+                || c.getX() + c.getWidth() > width
+                || c.getY() + c.getHeight() > getHeight();
+    }
+
+    public void delete() {
+        for (int i = 0; i < 2; i++) {
+            background[i].delete();
+            foreground[i].delete();
         }
-    }
-
-    public int getHeight() {
-        return background1.getHeight();
-    }
-
-    public int getWidth() {
-        return background1.getWidth();
-    }
-
-    public boolean isOutOfBounds(Collidable collidable) {
-        return collidable.getX() < 0 || collidable.getY() < 0
-                || collidable.getX() + collidable.getWidth() > width
-                || collidable.getY() + collidable.getHeight() > getHeight();
     }
 }

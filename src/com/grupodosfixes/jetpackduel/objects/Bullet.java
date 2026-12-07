@@ -1,55 +1,51 @@
 package com.grupodosfixes.jetpackduel.objects;
 
-import com.codeforall.online.simplegraphics.graphics.Rectangle;
 import com.codeforall.online.simplegraphics.pictures.Picture;
+import com.grupodosfixes.jetpackduel.types.BulletType;
 
 public class Bullet implements Collidable {
 
-    private static final int WIDTH = 48;
-    private static final int HEIGHT = 14;
     private static final int SPEED = 12; // px per frame
 
+    private final BulletType type;
     private int x;
     private final int y;
-    private final Picture bulletPicture;
+    private final Picture picture;
 
-    public Bullet(int x, int y) {
+    public Bullet(int x, int y, BulletType type) {
+        this.type = type;
         this.x = x;
         this.y = y;
-        bulletPicture = new Picture(getX(), getY(), "images/projectiles/player_bullet.png");
-        bulletPicture.draw();
+        picture = new Picture(x, y, type.getImagePath());
+        picture.draw();
     }
 
     public void update() {
         x += SPEED;
-        bulletPicture.translate(SPEED, 0); // forward = right
+        picture.translate(SPEED, 0);
     }
 
     public boolean isOutside(int arenaWidth) {
-        return getX() >= arenaWidth;
+        return x >= arenaWidth;
     }
 
     public void remove() {
-        bulletPicture.delete(); // takes the rectangle off the canvas
+        picture.delete();
+    }
+
+    public BulletType getType() {
+        return type;
     }
 
     @Override
-    public int getX() {
-        return x;
-    }
+    public int getX() { return x; }
 
     @Override
-    public int getY() {
-        return y;
-    }
+    public int getY() { return y; }
 
     @Override
-    public int getWidth() {
-        return WIDTH;
-    }
+    public int getWidth() { return type.getWidth(); }
 
     @Override
-    public int getHeight() {
-        return HEIGHT;
-    }
+    public int getHeight() { return type.getHeight(); }
 }

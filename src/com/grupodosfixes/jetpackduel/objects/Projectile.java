@@ -8,25 +8,34 @@ public class Projectile implements Collidable {
     private final ProjectileType type;
     private final Picture sprite;
     private int x;
-    private int y;
+    private final int y;
     private final int width;
     private final int height;
+    private final double speed;
+    private double preciseX;
+    private int health;
 
-    public Projectile(int centerX, int centerY, ProjectileType type) {
+    public Projectile(int centerX, int centerY, ProjectileType type, double speedMultiplier) {
         this.type = type;
+        this.speed = type.getSpeed() * speedMultiplier;
         this.width = type.getWidth();
         this.height = type.getHeight();
         this.x = centerX - width / 2;
         this.y = centerY - height / 2;
+        this.preciseX = x;
+        this.health = type.getMaxHealth();
 
-        this.sprite = new Picture(x, y, type.getImagePath());
+        // draw the image centered on the hitbox
+        sprite = new Picture(x, y, type.getImagePath());
+        sprite.translate((width - sprite.getWidth()) / 2.0, (height - sprite.getHeight()) / 2.0);
         sprite.draw();
     }
 
     public void update() {
-        int movement = type.getSpeed();
-        x -= movement;
-        sprite.translate(-movement, 0);
+        int previousX = x;
+        preciseX -= speed;
+        x = (int) Math.round(preciseX);
+        sprite.translate(x - previousX, 0);
     }
 
     public boolean isOffScreen() {
@@ -39,6 +48,18 @@ public class Projectile implements Collidable {
 
     public ProjectileType getType() {
         return type;
+    }
+
+    public boolean isDestructible() {
+        return type.isDestructible();
+    }
+
+    public void takeDamage(int dmg) {
+        health -= dmg;
+    }
+
+    public boolean isDestroyed(){
+        return isDestructible() && health <= 0;
     }
 
     @Override

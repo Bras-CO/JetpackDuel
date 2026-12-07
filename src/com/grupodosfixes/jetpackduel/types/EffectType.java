@@ -7,7 +7,7 @@ public enum EffectType {
     SHOCKED(true),
     SLOWED(true),
     SHIELDED(false),
-    EMPOWERED(false);
+    HASTE(false);
 
     private final boolean negative;
 

@@ -8,9 +8,76 @@ import java.util.Map;
 public class SoundManager {
 
     private Clip music;
+    private int musicLevel = 10;
+    private int effectsLevel = 10;
+    private String currentTrack;
+    private boolean isLooping = false;
 
     private Map<String, Clip> sounds = new HashMap<>();
 
+    public void pauseMusic() {
+        if (music != null) {
+            music.stop();
+        }
+    }
+
+    public void resumeMusic() {
+        if (music != null) {
+            if (isLooping) {
+                music.loop(Clip.LOOP_CONTINUOUSLY);
+            }
+            else  {
+                music.stop();
+            }
+        }
+    }
+
+    private void applyVolume(Clip clip, int level) {
+        if (clip == null || !clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+            return;
+        }
+        FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        if (level == 0) {
+            gain.setValue(gain.getMinimum());
+        }
+        else {
+            gain.setValue((float) (20 * Math.log10(level / 10.0)));
+        }
+
+    }
+
+    public void setMusicVolume(int musicLevel) {
+        if (musicLevel >= 10) {
+            musicLevel = 10;
+        }
+        if (musicLevel <= 0) {
+            musicLevel = 0;
+        }
+        this.musicLevel = musicLevel;
+        applyVolume(music, musicLevel);
+    }
+
+    public void setEffectsVolume(int effectsLevel) {
+        if (effectsLevel >= 10) {
+            effectsLevel = 10;
+        }
+        if (effectsLevel <= 0) {
+            effectsLevel = 0;
+        }
+        this.effectsLevel = effectsLevel;
+        for (Clip sound : sounds.values()) {
+            applyVolume(sound, effectsLevel);
+
+        }
+    }
+
+    public int getMusicLevel() {
+        return musicLevel;
+    }
+
+    public int getEffectsLevel() {
+        return effectsLevel;
+    }
 
     private Clip loadClip(String path) {
         URL url = getClass().getResource(path);
@@ -44,6 +111,10 @@ public class SoundManager {
         loadEffect("obstacle_throwing");
         loadEffect("player_hit");
         loadEffect("enemy_hit");
+        loadEffect("menu_selecting");
+        loadEffect("new_opponent_spawn");
+        loadEffect("rock_hit");
+        loadEffect("boulder_destroyed");
 
     }
 
@@ -82,22 +153,30 @@ public class SoundManager {
         if (music == null) {
             return;
         }
+        currentTrack = fileName;
+        applyVolume(music, musicLevel);
         int startFrame = (int) (loopStartSeconds * music.getFormat().getFrameRate());
         music.setLoopPoints(startFrame, -1);
         music.loop(Clip.LOOP_CONTINUOUSLY);
+        isLooping = true;
     }
 
     public void playMusicOnce(String fileName) {
         stopMusic();
         music = loadClip("/sounds/music/" + fileName + ".wav");
-        music.start();
         if (music == null) {
             return;
         }
+        currentTrack = fileName;
+        applyVolume(music, musicLevel);
+        music.start();
+        isLooping = false;
+
     }
 
     public void stopMusic() {
         if (music != null) {
+            currentTrack = null;
             music.stop();
             music.close();
             music = null;
@@ -111,5 +190,12 @@ public class SoundManager {
                 clip.stop();
             }
         }
+    }
+
+    public boolean isMusicPlaying(String fileName) {
+        if (music != null && music.isRunning() && fileName.equals(currentTrack)) {
+            return true;
+        }
+        return false;
     }
 }

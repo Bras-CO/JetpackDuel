@@ -5,17 +5,15 @@ import com.codeforall.online.simplegraphics.keyboard.Keyboard;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardEventType;
 import com.codeforall.online.simplegraphics.keyboard.KeyboardHandler;
-import com.grupodosfixes.jetpackduel.characters.Player;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class GameKeyboard implements KeyboardHandler {
 
     private Keyboard keyboard;
     private boolean spaceHeld = false;
-
-    private Player player;
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
+    private final Set<Integer> pressedKeys = new HashSet<>();
 
     public void init() {
         //keyboard needs reference to the keyboard handler
@@ -37,6 +35,12 @@ public class GameKeyboard implements KeyboardHandler {
         //keyboard should listen to events
         keyboard.addEventListener(spacePressed);
         keyboard.addEventListener(spaceReleased);
+        addPressedEvent(KeyboardEvent.KEY_UP);
+        addPressedEvent(KeyboardEvent.KEY_DOWN);
+        addPressedEvent(KeyboardEvent.KEY_LEFT);
+        addPressedEvent(KeyboardEvent.KEY_RIGHT);
+        addPressedEvent(KeyboardEvent.KEY_ENTER);
+        addPressedEvent(KeyboardEvent.KEY_ESC);
     }
 
     @Override
@@ -44,6 +48,9 @@ public class GameKeyboard implements KeyboardHandler {
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_SPACE) {
             spaceHeld = true;
         }
+
+        pressedKeys.add(keyboardEvent.getKey());
+
     }
 
     @Override
@@ -57,5 +64,20 @@ public class GameKeyboard implements KeyboardHandler {
         return spaceHeld;
     }
 
+    private void addPressedEvent(int key) {
+        KeyboardEvent event = new KeyboardEvent();
+        event.setKey(key);
+        event.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
+        keyboard.addEventListener(event);
+    }
+
+    public boolean wasPressed(int key) {
+        return pressedKeys.remove(key);
+    }
+
+    public void clearPressedKeys() {
+        pressedKeys.clear();
+        spaceHeld = false;
+    }
 
 }
