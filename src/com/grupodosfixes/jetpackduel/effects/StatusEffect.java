@@ -41,4 +41,7 @@ public class StatusEffect {
         return fireDamageTicksDelivered == 3 ? 1 : 2;
     }
 
+    public int getTicksRemaining() {
+        return ticksRemaining;
+    }
 }
